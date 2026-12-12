@@ -161,3 +161,36 @@ async fn rejected_deposit_does_not_credit_wallet_and_frozen_users_cannot_submit(
 
     Ok(())
 }
+
+#[laravel::test]
+async fn users_can_submit_deposit_with_only_amount_and_receipt(app: Application) -> laravel::Result<()> {
+    let disk = storage::fake("receipts")?;
+    let alice = create!(User::factory() {
+        name: "Alice Minimal",
+        default_currency: "EGP",
+    })
+    .await?;
+
+    let submit = app
+        .post("/api/v1/wallet/deposits")
+        .acting_as(&alice)
+        .attach("receipt", Attachment::fake_image("proof.png", 320, 240))
+        .form([("amount_minor", "500000")])
+        .await;
+
+    submit.assert_created();
+    submit.assert_json_path("deposit.status", "pending");
+    submit.assert_json_path("deposit.sender_bank_name", "Bank Transfer");
+    submit.assert_json_path("deposit.sender_account_name", "Alice Minimal");
+
+    let transfer_ref = submit.json()["deposit"]["transfer_reference"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    assert!(transfer_ref.starts_with("DEP-"));
+
+    let receipt_path = submit.json()["deposit"]["receipt_path"].as_str().unwrap().to_owned();
+    disk.assert_exists(&receipt_path).await;
+
+    Ok(())
+}

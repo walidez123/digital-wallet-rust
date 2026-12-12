@@ -1,0 +1,53 @@
+/* ============================================================
+   DW Transaction list — css/components/transactions.css
+   ------------------------------------------------------------
+   Table-style activity rows: tinted direction icon, title +
+   date/method subtitle, signed tabular amount.
+
+   USAGE
+     <div class="dw-tx-head" aria-hidden="true">
+       <span></span><span>Transaction</span><span class="dw-right">Amount</span>
+     </div>
+     <ul class="dw-tx-list">
+       <li class="dw-tx">
+         <span class="dw-tx-ic dw-tx-ic--in">…receive svg…</span>
+         <span class="dw-tx-main">
+           <span class="dw-tx-title">Salary</span><br>
+           <span class="dw-tx-sub">12 Jun · Bank transfer</span>
+         </span>
+         <span class="dw-tx-amount dw-tx-amount--in">+EGP 12,500</span>
+       </li>
+     </ul>
+     <p class="dw-tx-empty">No transactions match your search.</p>
+
+   STATES: .dw-tx-list.is-refreshing dims while filtering/searching
+   (pair with a .dw-spinner — see feedback.css). Amount modifiers:
+   .dw-tx-amount--in (success). Icon modifiers: --in / --out.
+   DEPENDENCIES: css/tokens.css — JavaScript: none required
+   (rendering/filtering logic lives in your page code).
+   ============================================================ */
+.dw-tx-filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.dw-tx-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; transition:opacity .25s ease}
+.dw-tx-list.is-refreshing{opacity:.45}
+.dw-tx{display:flex; align-items:center; gap:14px; padding:14px; border-top:1px solid var(--line)}
+.dw-tx:first-child{border-top:0}
+.dw-tx-head{
+  display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:14px; align-items:center;
+  background:var(--surface-2); border-radius:10px; padding:10px 14px;
+  color:var(--muted); font-size:.78rem; font-weight:600; margin-bottom:4px;
+}
+.dw-tx-head .dw-right{text-align:end}
+@media (max-width:640px){ .dw-tx-head{display:none} }
+.dw-tx-ic{
+  width:44px; height:44px; border-radius:var(--radius-sm); flex:none; display:grid; place-items:center;
+  background:var(--surface-2); color:var(--muted);
+}
+.dw-tx-ic--in{background:color-mix(in srgb,var(--success) 14%,transparent); color:var(--success)}
+.dw-tx-ic--out{background:color-mix(in srgb,var(--danger) 12%,transparent); color:var(--danger)}
+.dw-tx-ic .dw-ic{width:19px; height:19px}
+.dw-tx-main{min-width:0; flex:1}
+.dw-tx-title{font-weight:700; font-size:.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.dw-tx-sub{color:var(--muted); font-size:.8rem}
+.dw-tx-amount{font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap}
+.dw-tx-amount--in{color:var(--success)}
+.dw-tx-empty{padding:26px 8px; text-align:center; color:var(--muted)}

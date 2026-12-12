@@ -1,0 +1,34 @@
+/* ============================================================
+   DW Quick actions — css/components/quick-actions.css
+   ------------------------------------------------------------
+   The 4-up action tile grid (Send / Receive / Top up / Pay).
+   One tile is active at a time; grid collapses to 2 columns
+   on small screens.
+
+   USAGE
+     <div class="dw-quick-actions" data-dw-selectable-group>
+       <button type="button" class="dw-quick-action active" aria-pressed="true">
+         <svg class="dw-ic"><use href="#i-send"/></svg><span>Send</span>
+       </button>
+       <button type="button" class="dw-quick-action" aria-pressed="false">…</button>
+     </div>
+
+   BEHAVIOR (js/components/selectable.js): exclusive aria-pressed
+   + .active class; dispatches dw:change { value: data-value }.
+   DEPENDENCIES: css/tokens.css.
+   ============================================================ */
+.dw-quick-actions{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+.dw-quick-action{
+  display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:9px;
+  padding:16px 6px; border-radius:var(--radius-sm); border:1px solid var(--line);
+  background:var(--surface-2); font-size:.82rem; font-weight:700; text-align:center;
+  transition:background-color .2s,color .2s,transform .15s,border-color .2s;
+}
+.dw-quick-action .dw-ic{width:22px; height:22px}
+.dw-quick-action:hover{transform:translateY(-2px)}
+.dw-quick-action.active,.dw-quick-action[aria-pressed="true"]{
+  background:var(--primary); color:var(--primary-ink); border-color:var(--primary);
+}
+@media (max-width:480px){
+  .dw-quick-actions{grid-template-columns:repeat(2,1fr)}
+}

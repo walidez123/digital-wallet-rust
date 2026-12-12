@@ -1,0 +1,83 @@
+/* ============================================================
+   DW Top header — css/components/header.css
+   ------------------------------------------------------------
+   The Thndr-style black navbar: accent wordmark, pill search,
+   icon buttons (bell with badge, dark/light), user chip, and
+   a text language toggle. Sticky, full-bleed background with
+   content constrained to the page column.
+
+   USAGE
+     <header class="dw-topbar">
+       <div class="dw-topbar-inner">
+         <div class="dw-word">Sahl</div>
+         <div class="dw-search">…forms.css search…</div>
+         <span class="dw-notif-wrap">…bell + notifications.css panel…</span>
+         <button class="dw-icon-btn dw-top-icon-btn" id="modeBtn"
+                 aria-label="Switch to light mode">
+           <svg class="dw-ic"><use href="#i-sun"/></svg>
+         </button>
+         <a class="dw-top-user" href="#/profile">
+           <span class="dw-avatar dw-top-avatar">SM</span>
+           <span class="dw-top-user-name">Sara M.</span>
+           <svg class="dw-ic dw-chev"><use href="#i-chevron"/></svg>
+         </a>
+         <button class="dw-lang-toggle" id="langToggleBtn">العربية</button>
+       </div>
+     </header>
+
+   NOTES
+     - .dw-topbar-inner mirrors the page container (max-width
+       1240px + same inline padding as .dw-main) so the logo and
+       icons align with content edges. Keep them in sync.
+     - Header colors are fixed dark chrome in BOTH modes.
+     - On auth pages, add body.auth-page to hide search/bell/user
+       (keep wordmark + mode + language).
+   DEPENDENCIES: css/tokens.css, badges.css (avatar), forms.css
+   (search), notifications.css (badge). JS: your mode/lang wiring.
+   ============================================================ */
+.dw-topbar{
+  position:sticky; top:0; z-index:100;
+  background:#050505; color:#F2F2F2;
+  padding:16px 0;
+}
+.dw-topbar-inner{
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px;
+  max-width:1240px; margin:0 auto;
+  padding-inline:clamp(18px,3vw,36px);
+}
+.dw-word{
+  font-family:var(--font-display); font-size:1.45rem; font-weight:800;
+  font-style:italic; letter-spacing:-.02em; color:var(--accent); line-height:1;
+}
+.dw-topbar .dw-search{margin-inline-start:0; margin-inline-end:auto}
+.dw-topbar .dw-search .dw-ic{color:#9A9A9A}
+.dw-topbar .dw-search .dw-input{
+  width:min(330px,42vw); background:#232323; border-color:transparent;
+  color:#F2F2F2; border-radius:999px;
+}
+.dw-topbar .dw-search .dw-input::placeholder{color:#9A9A9A}
+.dw-topbar .dw-search .dw-input:focus{border-color:rgb(255 255 255 / .25); box-shadow:none}
+.dw-topbar .dw-top-icon-btn{background:transparent; border-color:rgb(255 255 255 / .18); color:#F2F2F2}
+.dw-topbar .dw-top-icon-btn:hover{background:rgb(255 255 255 / .1); color:#F2F2F2}
+.dw-top-user{
+  display:flex; align-items:center; gap:9px; color:#F2F2F2;
+  font-weight:700; font-size:.9rem; text-decoration:none;
+}
+.dw-top-avatar{width:32px; height:32px; font-size:.72rem}
+.dw-top-user .dw-chev{width:15px; height:15px; color:#C9C9C9}
+.dw-lang-toggle{color:#F2F2F2; font-weight:700; font-size:.9rem; padding:6px 4px; transition:color .2s}
+.dw-lang-toggle:hover{color:var(--accent)}
+body.auth-page .dw-topbar .dw-search,
+body.auth-page .dw-notif-wrap,
+body.auth-page .dw-top-user{display:none}
+@media (max-width:1080px){
+  .dw-top-user-name{display:none}
+}
+@media (max-width:860px){
+  .dw-topbar-inner{gap:8px 14px}
+  .dw-topbar .dw-search{flex:1 1 170px}
+  .dw-topbar .dw-search .dw-input{width:100%}
+}
+@media (max-width:680px){
+  .dw-topbar-inner{padding-inline:14px}
+}

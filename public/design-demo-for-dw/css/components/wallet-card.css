@@ -1,0 +1,87 @@
+/* ============================================================
+   DW Wallet card & selectable mini cards — css/components/wallet-card.css
+   ------------------------------------------------------------
+   The flat credit-card surface (chip, contactless, balance,
+   holder, number) and the selectable card list rows.
+
+   USAGE
+     <section class="dw-wallet-card">
+       <div class="dw-wc-top">
+         <span class="dw-wc-brand">… Sahl Pay</span>
+         <span class="dw-wc-type">Mastercard</span>
+       </div>
+       <div class="dw-wc-chip">…chip + contactless SVGs…</div>
+       <div><span class="dw-wc-balance-label">Total balance</span>
+         <div class="dw-wc-balance">EGP 24,850.75</div></div>
+       <div class="dw-wc-bottom">…holder / number…</div>
+     </section>
+     <div data-dw-selectable-group>
+       <button class="dw-mini-card" data-card="4021" aria-pressed="true">
+         <span class="dw-mini-card-visual">…</span>
+         <span><strong>Main card</strong><small dir="ltr">•••• 4021</small></span>
+         <span class="dw-sel-tag">Selected</span>
+       </button>
+     </div>
+
+   BEHAVIOR (js/components/selectable.js): exclusive selection,
+   dispatches dw:change { value: data-card } on the group.
+   The card surface is FLAT (--wallet-1); each theme decorates it
+   differently (Midnight: grid tile + lime ring; Pearl: soft blobs).
+   DEPENDENCIES: css/tokens.css.
+   ============================================================ */
+.dw-wallet-card{
+  position:relative; overflow:hidden; isolation:isolate;
+  border-radius:var(--radius); padding:24px; min-height:212px;
+  background:var(--wallet-1);
+  color:var(--wallet-ink); box-shadow:var(--shadow);
+  display:flex; flex-direction:column; gap:14px;
+}
+.dw-wallet-card::before,.dw-wallet-card::after{content:""; position:absolute; z-index:-1; border-radius:50%}
+.dw-wallet-card::before{width:340px; height:340px; inset-inline-end:-130px; top:-170px; border:44px solid rgb(255 255 255 / .10)}
+.dw-wallet-card::after{width:220px; height:220px; inset-inline-end:36px; bottom:-150px; background:rgb(255 255 255 / .08)}
+[data-theme="midnight"] .dw-wallet-card::before{
+  width:100%; height:100%; inset:auto; inset-inline-start:0; top:0; border-radius:0; border:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38'%3E%3Cpath d='M38 1H1v37' fill='none' stroke='%23FFFFFF' stroke-opacity='0.07'/%3E%3C/svg%3E");
+}
+[data-theme="midnight"] .dw-wallet-card::after{
+  width:168px; height:168px; inset-inline-end:-58px; bottom:-92px;
+  border:26px solid rgb(200 241 105 / .22); background:none;
+}
+[data-theme="pearl"] .dw-wallet-card::before{width:300px; height:300px; inset-inline-end:-110px; top:-150px; border:0; background:rgb(255 255 255 / .16); filter:blur(2px)}
+[data-theme="pearl"] .dw-wallet-card::after{width:170px; height:170px; inset-inline-end:110px; bottom:-110px; background:rgb(255 255 255 / .12)}
+.dw-wallet-card > *{position:relative; z-index:1}
+.dw-wc-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.dw-wc-brand{display:flex; align-items:center; gap:9px; font-weight:800}
+.dw-wc-brand .dw-ic{width:22px; height:22px; color:var(--wallet-accent)}
+.dw-wc-type{
+  font-size:.72rem; font-weight:700; padding:4px 10px;
+  border:1px solid rgb(255 255 255 / .35); border-radius:999px;
+}
+.dw-wc-chip{display:flex; align-items:center; gap:14px}
+.dw-wc-chip svg:first-child rect{fill:rgb(255 255 255 / .16); stroke:var(--wallet-accent)}
+.dw-wc-chip svg:first-child path{stroke:var(--wallet-accent)}
+.dw-wc-balance-label{font-size:.8rem; opacity:.85}
+.dw-wc-balance{font-size:clamp(1.7rem,3.4vw,2.3rem); font-weight:800; line-height:1.15; font-variant-numeric:tabular-nums}
+.dw-wc-bottom{display:flex; justify-content:space-between; gap:14px; margin-top:auto; font-size:.85rem; flex-wrap:wrap}
+.dw-wc-bottom small{display:block; font-size:.68rem; opacity:.75; margin-bottom:2px}
+.dw-wc-number{font-variant-numeric:tabular-nums; letter-spacing:.08em}
+
+.dw-mini-card{
+  width:100%; text-align:start; display:flex; align-items:center; gap:14px;
+  border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 16px;
+  background:var(--surface-2); transition:border-color .2s, box-shadow .2s;
+}
+.dw-mini-card[aria-pressed="true"]{border-color:var(--accent-text); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.dw-mini-card-visual{
+  width:62px; height:40px; border-radius:8px; flex:none;
+  background:var(--wallet-1); display:grid; place-items:center; color:var(--wallet-accent);
+}
+.dw-mini-card-visual .dw-ic{width:24px; height:24px}
+.dw-mini-card--alt .dw-mini-card-visual{background:var(--accent); color:var(--accent-ink)}
+.dw-mini-card strong{display:block; font-size:.92rem}
+.dw-mini-card small{color:var(--muted); font-size:.8rem; font-variant-numeric:tabular-nums}
+.dw-mini-card .dw-sel-tag{
+  margin-inline-start:auto; font-size:.72rem; font-weight:800; color:var(--accent-text);
+  border:1px solid var(--accent-text); padding:3px 10px; border-radius:999px; display:none; flex:none;
+}
+.dw-mini-card[aria-pressed="true"] .dw-sel-tag{display:inline-block}

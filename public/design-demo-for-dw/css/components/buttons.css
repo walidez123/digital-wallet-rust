@@ -1,0 +1,62 @@
+/* ============================================================
+   DW Button — css/components/buttons.css
+   ------------------------------------------------------------
+   Primary / ghost / small / block buttons, icon buttons, and
+   the dark/light mode toggle. Flat colors only (no gradients).
+
+   USAGE
+     <button class="dw-button">Save changes</button>
+     <button class="dw-button dw-button--sm">Details</button>
+     <button class="dw-button dw-button--ghost">Cancel</button>
+     <button class="dw-button dw-button--block" disabled>…</button>
+     <button class="dw-icon-btn" aria-label="Notifications">…</button>
+     <button class="dw-mode-btn" aria-label="Switch to light mode">…</button>
+
+   VARIANTS / STATES
+     .dw-button--sm      compact padding/font
+     .dw-button--ghost   surface background + border
+     .dw-button--block   full-width (form submits)
+     .is-processing      hides the icon, shows a .dw-spinner
+                         (spinner styles: feedback.css)
+     :disabled           dimmed, no pointer/transform
+
+   DEPENDENCIES: css/tokens.css — JavaScript: none required.
+   ============================================================ */
+.dw-button{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  padding:13px 22px; border-radius:var(--btn-radius);
+  background:var(--primary); color:var(--primary-ink);
+  font-weight:800; font-size:1rem; border:1px solid transparent;
+  transition:transform .15s, filter .2s, background-color .2s, color .2s;
+  box-shadow:var(--shadow-sm); text-decoration:none;
+}
+.dw-button:hover{transform:translateY(-1px); filter:brightness(1.07)}
+.dw-button:active{transform:translateY(0)}
+.dw-button--block{width:100%}
+.dw-button--sm{padding:9px 16px; font-size:.88rem}
+.dw-button--ghost{background:var(--surface); color:var(--ink); border-color:var(--line); box-shadow:none}
+.dw-button--ghost:hover{background:var(--surface-2); filter:none}
+.dw-button:disabled{opacity:.55; cursor:not-allowed; transform:none; filter:none}
+.dw-button .dw-ic{width:18px; height:18px}
+.dw-button .dw-spinner{display:none; border-color:color-mix(in srgb,var(--primary-ink) 35%,transparent); border-top-color:var(--primary-ink)}
+.dw-button--ghost .dw-spinner{border-color:color-mix(in srgb,var(--ink) 25%,transparent); border-top-color:var(--ink)}
+.dw-button.is-processing .dw-spinner{display:inline-block}
+.dw-button.is-processing .dw-ic{display:none}
+.dw-button.is-processing{cursor:wait}
+a.dw-button{text-decoration:none}
+
+.dw-icon-btn{
+  width:44px; height:44px; border-radius:var(--btn-radius); flex:none;
+  display:grid; place-items:center; border:1px solid var(--line); background:var(--surface);
+  transition:background-color .2s, transform .15s;
+}
+.dw-icon-btn:hover{background:var(--surface-2)}
+
+/* Dark/light mode toggle (icon swaps sun/moon via JS) */
+.dw-mode-btn{
+  display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:999px;
+  background:var(--accent); color:var(--accent-ink); font-weight:700; font-size:.85rem;
+  transition:transform .15s;
+}
+.dw-mode-btn:hover{transform:translateY(-1px)}
+.dw-mode-btn .dw-ic{width:17px; height:17px}

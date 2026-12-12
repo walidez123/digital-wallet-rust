@@ -1,0 +1,43 @@
+/* ============================================================
+   DW Navigation — css/components/navigation.css
+   ------------------------------------------------------------
+   Sidebar link list (desktop dashboards) and the mobile
+   bottom bar. Active item gets an accent edge (sidebar) or
+   accent icon+label (bottom bar).
+
+   USAGE
+     <nav class="dw-side-nav" aria-label="Primary">
+       <a class="dw-nav-link active" href="#/">…icon… Overview</a>
+       <a class="dw-nav-link" href="#/activity">…icon… Activity</a>
+     </nav>
+     <nav class="dw-bottom-nav" aria-label="Primary mobile">
+       <ul>
+         <li><a class="active" href="#/">…icon…<span>Home</span></a></li>
+         …
+       </ul>
+     </nav>
+
+   NOTES: In a real app shell the bottom bar is position:fixed
+   with body padding-bottom; here it is a static preview block
+   with card chrome. Both flip correctly in RTL.
+   DEPENDENCIES: css/tokens.css — JavaScript: none required.
+   ============================================================ */
+.dw-side-nav{display:flex; flex-direction:column; gap:4px}
+.dw-nav-link{
+  display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:var(--radius-sm);
+  text-decoration:none; font-weight:600; font-size:.94rem; color:var(--muted);
+  transition:background-color .2s,color .2s;
+}
+.dw-nav-link:hover{background:var(--surface-2); color:var(--ink)}
+.dw-nav-link.active{background:var(--surface-2); color:var(--ink); box-shadow:inset 3px 0 0 var(--accent)}
+[dir="rtl"] .dw-nav-link.active{box-shadow:inset -3px 0 0 var(--accent)}
+.dw-bottom-nav{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:8px 10px; box-shadow:var(--shadow-sm);
+}
+.dw-bottom-nav ul{list-style:none; margin:0; padding:0; display:flex; justify-content:space-around}
+.dw-bottom-nav a{
+  display:flex; flex-direction:column; align-items:center; gap:3px; text-decoration:none;
+  color:var(--muted); font-size:.7rem; font-weight:700; padding:5px 10px; border-radius:12px;
+}
+.dw-bottom-nav a.active{color:var(--accent-text)}

@@ -1,0 +1,142 @@
+/* ============================================================
+   DW DESIGN SYSTEM — TOKENS + BASE  (css/tokens.css)
+   ------------------------------------------------------------
+   The foundation every component depends on. Three themes
+   (Oasis / Midnight / Pearl) x two modes (light/dark), selected
+   via data-theme="midnight" data-mode="dark" on <html>.
+   Midnight dark is the flagship look (Thndr-inspired):
+   near-black surfaces, flat colors (no gradients), lime accent.
+
+   USAGE
+     <link rel="stylesheet" href="css/tokens.css">
+     <html data-theme="midnight" data-mode="dark">
+     Then use var(--surface), var(--ink), var(--radius)… anywhere.
+
+   TOKENS
+     Color:   --bg --surface --surface-2 --ink --muted --line
+              --primary/--primary-ink --accent/--accent-ink/--accent-text
+              --success --danger
+              --wallet-1/2/ink/accent (wallet-card surface)
+              --bar/--bar-hover (chart bars)
+     Shape:   --radius --radius-sm --btn-radius --shadow --shadow-sm
+     Type:    --font-body --font-display
+   Midnight's grid page background is drawn as an inline SVG tile.
+   ============================================================ */
+:root{
+  --font-body:"Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --font-display:"Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --radius:22px; --radius-sm:14px; --btn-radius:14px;
+  --shadow:0 20px 44px -20px rgb(11 79 68 / .28);
+  --shadow-sm:0 8px 20px -10px rgb(11 79 68 / .22);
+  /* Oasis — light (default tokens) */
+  --bg:#F2EEE3; --surface:#FFFDF7; --surface-2:#F6F0E1;
+  --ink:#13201C; --muted:#5C6A62; --line:#DFD6BF;
+  --primary:#0B4F44; --primary-ink:#FFFFFF;
+  --accent:#D9A441; --accent-ink:#2A1D00; --accent-text:#8F620E;
+  --success:#14663C; --danger:#B3261E;
+  --wallet-1:#0B4F44; --wallet-2:#177A66; --wallet-ink:#F8F0DA; --wallet-accent:#E8B54D;
+  --bar:color-mix(in srgb,var(--primary) 62%,var(--surface)); --bar-hover:var(--primary);
+}
+[data-theme="oasis"][data-mode="dark"]{
+  --bg:#06231F; --surface:#0B2F2A; --surface-2:#0F3831;
+  --ink:#EDF3E8; --muted:#A9BBAE; --line:#1E4C43;
+  --primary:#2BB38F; --primary-ink:#03231B;
+  --accent:#E0AA3E; --accent-ink:#2A1D00; --accent-text:#E8B54D;
+  --success:#4CC38A; --danger:#FF8A80;
+  --wallet-1:#0E5A4C; --wallet-2:#08362F; --wallet-ink:#F3EDD8; --wallet-accent:#E8B54D;
+  --shadow:0 20px 44px -18px rgb(0 0 0 / .55); --shadow-sm:0 8px 20px -10px rgb(0 0 0 / .5);
+}
+[data-theme="midnight"]{
+  --font-body:"Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --font-display:"Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --radius:20px; --radius-sm:12px; --btn-radius:12px;
+  --bg:#F6F6F6; --surface:#FFFFFF; --surface-2:#F1F1F1;
+  --ink:#111111; --muted:#737373; --line:#E8E8E8;
+  --primary:#111111; --primary-ink:#C8F169;
+  --accent:#BFE83C; --accent-ink:#161F05; --accent-text:#0B6B4F;
+  --success:#0E7A44; --danger:#E5484D;
+  --wallet-1:#0A1120; --wallet-2:#27335C; --wallet-ink:#EEF3FF; --wallet-accent:#C8F169;
+  --bar:#B9BEC9; --bar-hover:#5B6B8C;
+  --shadow:0 1px 3px rgb(16 24 40 / .06); --shadow-sm:0 1px 2px rgb(16 24 40 / .04);
+}
+[data-theme="midnight"][data-mode="dark"]{
+  --bg:#0A0A0A; --surface:#161616; --surface-2:#222222;
+  --ink:#F4F4F4; --muted:#A3A3A3; --line:#2A2A2A;
+  --bar:#4B5B7E; --bar-hover:#7186AD;
+  --primary:#C8F169; --primary-ink:#131A05;
+  --accent:#C8F169; --accent-ink:#131A05; --accent-text:#C8F169;
+  --success:#3ECF8E; --danger:#FF7A6E;
+  --wallet-1:#0D1424; --wallet-2:#1D2745; --wallet-ink:#F2F6FF; --wallet-accent:#C8F169;
+  --shadow:0 16px 34px -14px rgb(0 0 0 / .7); --shadow-sm:0 8px 18px -10px rgb(0 0 0 / .6);
+}
+[data-theme="pearl"]{
+  --font-body:"Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --font-display:"Fraunces","Noto Kufi Arabic",serif;
+  --radius:28px; --radius-sm:18px; --btn-radius:999px;
+  --bg:#F5F1FA; --surface:#FFFFFF; --surface-2:#F0EAF9;
+  --ink:#26173D; --muted:#695C81; --line:#E3D9F0;
+  --primary:#6D3FC4; --primary-ink:#FFFFFF;
+  --accent:#E7548C; --accent-ink:#FFFFFF; --accent-text:#BE2A5C;
+  --success:#12805C; --danger:#C2261B;
+  --wallet-1:#6D3FC4; --wallet-2:#B3548F; --wallet-ink:#FFF6FA; --wallet-accent:#FFC2D9;
+  --bar:color-mix(in srgb,var(--primary) 55%,var(--surface)); --bar-hover:var(--primary);
+  --shadow:0 24px 48px -22px rgb(109 63 196 / .35); --shadow-sm:0 10px 24px -12px rgb(109 63 196 / .3);
+}
+[data-theme="pearl"][data-mode="dark"]{
+  --bg:#150E28; --surface:#211640; --surface-2:#2A1D50;
+  --ink:#F3EDFF; --muted:#BCAEDB; --line:#3B2C64;
+  --primary:#A78BFA; --primary-ink:#1E0F40;
+  --accent:#FF8FB1; --accent-ink:#33101F; --accent-text:#FFA8C0;
+  --success:#4CC38A; --danger:#FF8A80;
+  --wallet-1:#4C2A85; --wallet-2:#8E3A6E; --wallet-ink:#FFF3F8; --wallet-accent:#FFC2D9;
+  --bar:#6E5AA8; --bar-hover:#8B76C9;
+  --shadow:0 24px 48px -20px rgb(0 0 0 / .65); --shadow-sm:0 10px 24px -12px rgb(0 0 0 / .55);
+}
+:root[lang="ar"]{ --font-body:"IBM Plex Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif; }
+:root[lang="ar"][data-theme="pearl"]{ --font-display:"Noto Kufi Arabic","Fraunces",sans-serif; }
+:root[lang="ar"][data-theme="oasis"],:root[lang="ar"][data-theme="midnight"]{
+  --font-display:"IBM Plex Sans Arabic","Plus Jakarta Sans",sans-serif;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:var(--font-body); background:var(--bg); color:var(--ink);
+  line-height:1.55; -webkit-font-smoothing:antialiased;
+  transition:background-color .35s ease,color .35s ease;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  transition:opacity .35s ease;
+}
+/* Midnight's signature grid backdrop, drawn as a flat SVG tile */
+[data-theme="midnight"] body::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 1H1v43' fill='none' stroke='%23D3DCE9'/%3E%3C/svg%3E");
+  opacity:.5;
+}
+[data-theme="midnight"][data-mode="dark"] body::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 1H1v43' fill='none' stroke='%232B3B5F'/%3E%3C/svg%3E");
+  opacity:.26;
+}
+h1,h2,h3{font-family:var(--font-display); line-height:1.2; margin:0; letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+input,select,textarea{font:inherit; color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent-text); outline-offset:2px; border-radius:6px}
+svg.dw-ic{width:20px; height:20px; flex:none; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.visually-hidden{
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;
+}
+.skip-link{
+  position:absolute; inset-inline-start:16px; top:-60px; z-index:200;
+  background:var(--primary); color:var(--primary-ink); padding:10px 18px;
+  border-radius:0 0 12px 12px; font-weight:700; transition:top .2s;
+}
+.skip-link:focus{top:0}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important; animation:none !important}
+}

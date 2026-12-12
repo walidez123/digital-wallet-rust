@@ -1,0 +1,59 @@
+/* ============================================================
+   DW Panels, stats & summary rows — css/components/panels.css
+   ------------------------------------------------------------
+   The standard white content card, its header row, income/out
+   stat tiles, and the Thndr-style label/value summary rows
+   with a gray header strip (used in Snapshot/Summary/Cash).
+
+   USAGE
+     <section class="dw-panel">
+       <div class="dw-panel-head">
+         <h2>Account summary</h2>
+         <span class="dw-hint">This month</span>
+       </div>
+       <div class="dw-sum-head"><span>Item</span><span>Value</span></div>
+       <div class="dw-sum-row"><span class="dw-lab">Money in</span><span class="dw-val pos">EGP 15,700</span></div>
+       <div class="dw-sum-row"><span class="dw-lab">Net change</span><span class="dw-val neg">−EGP 37</span></div>
+     </section>
+     <div class="dw-stats">
+       <div class="dw-stat"><small>Money in</small><strong class="dw-in">EGP 15,700</strong></div>
+     </div>
+
+   NOTES: .dw-panel-head .dw-spinner aligns for inline loaders.
+   Value modifiers: .pos (success) / .neg (danger).
+   DEPENDENCIES: css/tokens.css — JavaScript: none required.
+   ============================================================ */
+.dw-panel{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:clamp(18px,2.4vw,26px); box-shadow:var(--shadow-sm);
+  transition:background-color .35s ease,border-color .35s ease;
+}
+[data-theme="midnight"][data-mode="dark"] .dw-panel{
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .05), var(--shadow-sm);
+}
+.dw-panel-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+.dw-panel-head h2,.dw-panel-head h3{font-size:1.18rem; font-weight:700}
+.dw-panel-head .dw-hint{color:var(--muted); font-size:.85rem; margin-inline-start:auto}
+.dw-panel-head .dw-spinner{align-self:center}
+
+.dw-stats{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.dw-stat{border:1px solid var(--line); border-radius:var(--radius-sm); padding:12px 14px; background:var(--surface)}
+.dw-stat small{display:block; color:var(--muted); font-size:.78rem; font-weight:600}
+.dw-stat strong{font-size:1.05rem; font-variant-numeric:tabular-nums}
+.dw-stat .dw-in{color:var(--success)}
+.dw-stat .dw-out{color:var(--danger)}
+
+.dw-sum-head{
+  display:flex; justify-content:space-between; gap:12px;
+  background:var(--surface-2); border-radius:10px; padding:10px 14px;
+  color:var(--muted); font-size:.78rem; font-weight:600; margin-bottom:4px;
+}
+.dw-sum-row{
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  padding:14px 2px; border-top:1px solid var(--line); font-size:.92rem;
+}
+.dw-sum-row:first-of-type{border-top:0}
+.dw-sum-row .dw-lab{color:var(--muted)}
+.dw-sum-row .dw-val{font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap}
+.dw-sum-row .dw-val.neg{color:var(--danger)}
+.dw-sum-row .dw-val.pos{color:var(--success)}

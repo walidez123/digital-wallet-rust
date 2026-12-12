@@ -1,0 +1,44 @@
+/* ============================================================
+   DW Switches & preference rows — css/components/switches.css
+   ------------------------------------------------------------
+   The animated toggle switch and the label/description +
+   switch rows used in profile/preference settings.
+
+   USAGE
+     <div class="dw-pref-row">
+       <div class="dw-pref-text">
+         <strong>Email notifications</strong>
+         <small>Get transaction alerts by email.</small>
+       </div>
+       <label class="dw-switch">
+         <input type="checkbox" checked>
+         <span class="dw-track"></span>
+       </label>
+     </div>
+
+   NOTES: Native checkbox inside — keyboard accessible, focus
+   ring lands on the track. The knob travels toward the inline
+   end and flips correctly in RTL. Wire change events yourself
+   (e.g. a dark-mode switch mirrors your theme state).
+   DEPENDENCIES: css/tokens.css — JavaScript: none required.
+   ============================================================ */
+.dw-pref-row{display:flex; align-items:center; gap:16px; padding:15px 0; border-top:1px solid var(--line)}
+.dw-pref-row:first-of-type{border-top:0}
+.dw-pref-row .dw-pref-text{flex:1; min-width:0}
+.dw-pref-row .dw-pref-text strong{display:block; font-size:.95rem}
+.dw-pref-row .dw-pref-text small{color:var(--muted); font-size:.82rem}
+.dw-switch{position:relative; display:inline-flex; flex:none; cursor:pointer}
+.dw-switch input{position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer}
+.dw-switch .dw-track{
+  width:48px; height:28px; border-radius:999px; flex:none; position:relative;
+  background:var(--surface-2); border:1px solid var(--line); transition:background-color .25s ease;
+}
+.dw-switch .dw-track::after{
+  content:""; position:absolute; top:3px; inset-inline-start:3px;
+  width:20px; height:20px; border-radius:50%; background:var(--muted);
+  transition:transform .25s ease, background-color .25s ease;
+}
+.dw-switch input:checked + .dw-track{background:var(--primary)}
+.dw-switch input:checked + .dw-track::after{transform:translateX(20px); background:var(--primary-ink)}
+[dir="rtl"] .dw-switch input:checked + .dw-track::after{transform:translateX(-20px)}
+.dw-switch input:focus-visible + .dw-track{outline:3px solid var(--accent-text); outline-offset:2px}

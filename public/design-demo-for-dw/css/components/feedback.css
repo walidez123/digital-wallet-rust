@@ -1,0 +1,97 @@
+/* ============================================================
+   DW Feedback — css/components/feedback.css
+   ------------------------------------------------------------
+   Spinners, progress indicators (page-top bar + inline bars),
+   skeleton loading blocks, and the toast notification.
+
+   USAGE
+     <span class="dw-spinner"></span>
+     <span class="dw-spinner dw-spinner--lg"></span>
+     <div class="dw-progress dw-progress--goal" role="progressbar"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" data-dw-progress="68">
+       <span class="dw-progress__bar"></span>
+     </div>
+     <div class="dw-skeleton-stage">
+       <div class="dw-skeleton-wrap" aria-hidden="true">… .dw-sk blocks …</div>
+       <div class="dw-skeleton-content">…real content…</div>
+     </div>
+
+   BEHAVIOR (js/components/{progress,skeleton,toast}.js)
+     DW.topProgress.run(ms)  page-top determinate sweep
+     DW.progress.animate(track, pct) / [data-dw-progress] on-view
+     DW.skeleton.replay(stageEl, ms)
+     DW.toast.show(msg)      singleton toast, created on demand
+   Skeleton blocks pulse via opacity (flat color, no gradients).
+   DEPENDENCIES: css/tokens.css.
+   ============================================================ */
+
+/* ---------- Spinner ---------- */
+.dw-spinner{
+  width:18px; height:18px; border-radius:50%; flex:none; display:inline-block;
+  border:2.5px solid color-mix(in srgb,var(--accent-text) 30%,transparent);
+  border-top-color:var(--accent-text);
+  animation:dw-spin .7s linear infinite;
+}
+.dw-spinner--lg{width:34px; height:34px; border-width:3.5px}
+@keyframes dw-spin{to{transform:rotate(360deg)}}
+
+/* ---------- Progress: page-top bar ---------- */
+.dw-top-progress{position:fixed; top:0; inset-inline:0; height:3px; z-index:300; pointer-events:none}
+.dw-top-progress__bar{
+  display:block; height:100%; width:0; opacity:0;
+  background:var(--primary);
+  box-shadow:0 0 10px color-mix(in srgb,var(--accent) 70%,transparent);
+  transition:width .25s ease, opacity .35s ease;
+}
+/* ---------- Progress: inline bars ---------- */
+.dw-progress{
+  height:8px; border-radius:999px; background:var(--surface-2);
+  border:1px solid var(--line); overflow:hidden;
+}
+.dw-progress--goal{height:14px}
+.dw-progress__bar{
+  display:block; height:100%; width:0%; border-radius:999px;
+  background:var(--primary);
+  transition:width .7s cubic-bezier(.22,1,.36,1);
+}
+.dw-progress--form{height:0; opacity:0; border:0; transition:height .25s ease,opacity .25s ease,margin .25s ease; margin-bottom:0}
+.dw-progress--form.show{height:8px; opacity:1; margin-bottom:12px}
+.dw-progress--form .dw-progress__bar{transition:width .12s linear}
+.dw-goal-meta{display:flex; justify-content:space-between; gap:12px; font-size:.88rem; margin-bottom:8px; flex-wrap:wrap}
+.dw-goal-meta strong{font-variant-numeric:tabular-nums}
+
+/* ---------- Skeleton loading ---------- */
+.dw-skeleton-wrap{position:absolute; inset:0; z-index:6; padding:clamp(18px,2.4vw,26px); background:var(--bg); display:none; flex-direction:column; gap:22px}
+.dw-skeleton-wrap.show{display:flex}
+.dw-skeleton-stage{position:relative}
+.dw-skeleton-content{transition:opacity .4s ease}
+.dw-skeleton-content.is-loading{visibility:hidden}
+.dw-skeleton-content.is-ready{animation:dw-content-in .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes dw-content-in{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+.dw-sk-status{display:flex; align-items:center; gap:12px; font-weight:700; font-size:.95rem}
+.dw-sk{
+  border-radius:var(--radius-sm); background:var(--surface-2);
+  animation:dw-shimmer 1.1s ease-in-out infinite alternate;
+}
+@keyframes dw-shimmer{from{opacity:.55}to{opacity:1}}
+.dw-sk--card{border-radius:var(--radius); min-height:160px; padding:24px; display:flex; flex-direction:column; gap:16px}
+.dw-sk-panel{border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:clamp(18px,2.4vw,26px); display:flex; flex-direction:column; gap:14px}
+.dw-sk-line{height:16px}
+.dw-sk-rows{display:flex; flex-direction:column; gap:12px}
+.dw-sk-tx{display:flex; gap:14px; align-items:center}
+.dw-sk-tx .dw-sk-ic{width:44px; height:44px; border-radius:var(--radius-sm); flex:none}
+.dw-sk-tx .dw-sk-lines{flex:1; display:flex; flex-direction:column; gap:8px}
+
+/* ---------- Toast ---------- */
+.dw-toast{
+  position:fixed; inset-inline-start:50%; bottom:26px; z-index:400;
+  background:var(--ink); color:var(--bg); padding:13px 20px; border-radius:var(--radius-sm);
+  font-weight:700; font-size:.92rem; box-shadow:var(--shadow); max-width:min(92vw,480px);
+  display:flex; align-items:center; gap:10px; pointer-events:none;
+  opacity:0; transform:translate(-50%,16px);
+  transition:opacity .25s ease, transform .25s ease;
+}
+[dir="rtl"] .dw-toast{transform:translate(50%,16px)}
+.dw-toast.show{opacity:1; transform:translate(-50%,0)}
+[dir="rtl"] .dw-toast.show{transform:translate(50%,0)}
+.dw-toast .dw-ic{color:var(--accent); width:19px; height:19px}

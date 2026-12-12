@@ -1,0 +1,67 @@
+/* ============================================================
+   DW DESIGN DEMO — showcase chrome (css/demo.css)
+   ------------------------------------------------------------
+   Page layout for the component showcase ONLY. Component
+   styles live in css/components/*.css; colors/fonts/radii in
+   css/tokens.css. Nothing here is part of the library.
+   ============================================================ */
+.demo-main{
+  max-width:1240px; margin:0 auto;
+  padding:clamp(18px,3vw,36px);
+}
+.demo-hero{margin-bottom:26px}
+.demo-hero h1{font-size:clamp(1.9rem,4.5vw,2.9rem); font-weight:700; max-width:24ch}
+.demo-hero p{color:var(--muted); margin-top:10px; max-width:64ch}
+.demo-hero-meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px}
+.demo-toc{
+  display:flex; gap:8px; flex-wrap:wrap; margin:0 0 34px; padding:14px 0;
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+}
+.demo-toc a{
+  text-decoration:none; font-size:.82rem; font-weight:700; color:var(--muted);
+  border:1px solid var(--line); background:var(--surface);
+  padding:6px 13px; border-radius:999px; transition:color .2s,border-color .2s;
+}
+.demo-toc a:hover{color:var(--accent-text); border-color:var(--accent-text)}
+.demo-section{margin-bottom:52px; scroll-margin-top:110px}
+.demo-section-head{margin-bottom:16px}
+.demo-section-head .dw-num{
+  font-size:.78rem; font-weight:800; color:var(--accent-text); letter-spacing:.06em;
+  font-family:ui-monospace,Consolas,monospace;
+}
+.demo-section-head h2{font-size:clamp(1.35rem,2.6vw,1.8rem); font-weight:700; margin-top:2px}
+.demo-section-head p{color:var(--muted); margin-top:6px; max-width:66ch}
+.demo-stage{
+  border:1px dashed color-mix(in srgb,var(--muted) 45%,transparent);
+  border-radius:var(--radius); background:var(--bg);
+  padding:clamp(16px,3vw,28px);
+}
+.demo-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center}
+.demo-row--end{justify-content:flex-end}
+.demo-stack{display:flex; flex-direction:column; gap:14px}
+.demo-grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start}
+.demo-note{color:var(--muted); font-size:.85rem; margin-top:12px}
+.demo-stage .dw-mini-card{margin-bottom:12px}
+.demo-stage .dw-mini-card:last-child{margin-bottom:0}
+.demo-bottomnav-frame{max-width:430px; margin-inline:auto}
+.demo-form-frame{max-width:520px}
+.demo-swatches{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:12px}
+.demo-swatch{
+  border:1px solid var(--line); border-radius:var(--radius-sm); overflow:hidden; background:var(--surface);
+}
+.demo-swatch-color{height:52px; border-bottom:1px solid var(--line)}
+.demo-swatch-meta{padding:9px 12px}
+.demo-swatch-meta strong{display:block; font-family:ui-monospace,Consolas,monospace; font-size:.8rem}
+.demo-swatch-meta span{color:var(--muted); font-size:.75rem; font-family:ui-monospace,Consolas,monospace}
+.demo-footer{border-top:1px solid var(--line); padding-top:20px; color:var(--muted); font-size:.85rem; text-align:center}
+/* Segmented control on the dark demo header */
+.dw-topbar .dw-seg{background:rgb(255 255 255 / .12); border-color:rgb(255 255 255 / .16)}
+.dw-topbar .dw-seg button{color:#E8EEF9}
+.dw-topbar .dw-seg button:hover{color:#fff}
+.dw-topbar .dw-seg button[aria-pressed="true"]{background:#FFFFFF; color:#0B0F1A}
+@media (max-width:900px){
+  .demo-grid-2{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .demo-main{padding:18px 14px 26px}
+}

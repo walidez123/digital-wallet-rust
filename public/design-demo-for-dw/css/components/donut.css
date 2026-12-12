@@ -1,0 +1,77 @@
+/* ============================================================
+   DW Snapshot donut — css/components/donut.css
+   ------------------------------------------------------------
+   Two-slice donut (wallet balance vs holiday fund) with an
+   interactive legend: hover/focus previews a slice in the
+   center, click pins it; click again returns to the total.
+
+   USAGE
+     <div class="dw-donut-wrap" data-dw-donut
+          data-wallet-value="24850.75" data-fund-value="13600" data-currency="EGP">
+       <div class="dw-donut" role="img" aria-label="…">
+         <svg viewBox="0 0 140 140" width="176" height="176">
+           <circle track…/>
+           <circle class="dw-donut-seg dw-donut-seg--wallet" data-slice="wallet"…>
+             <title></title></circle>
+           <circle class="dw-donut-seg dw-donut-seg--fund" data-slice="fund"…>
+             <title></title></circle>
+         </svg>
+         <div class="dw-donut-center">
+           <small class="dw-donut-center-label">Total assets</small>
+           <strong class="dw-donut-center-amount">—</strong>
+         </div>
+       </div>
+       <div class="dw-donut-legend">
+         <button class="dw-legend-item" data-slice="wallet" data-label="Wallet balance">
+           <span class="dw-lab"><span class="dw-dot dw-dot--wallet"></span>Wallet balance</span>
+           <strong class="dw-legend-amt">EGP 24,850.75</strong>
+         </button>
+         … fund button …
+       </div>
+     </div>
+
+   BEHAVIOR (js/components/donut.js, auto-init on [data-dw-donut])
+     Slices are focusable (tabindex=0, role=button, Enter/Space to
+     pin); legend buttons mirror hover/selection. Center shows the
+     total, or "Label · NN%" + amount when a slice is active.
+     Update values any time with DW.donut.set(el, wallet, fund).
+   COLORS: wallet slice = --primary, fund = --accent, except
+   Midnight dark (primary == accent there) where fund is slate.
+   DEPENDENCIES: css/tokens.css. JS: js/components/donut.js.
+   ============================================================ */
+.dw-donut-wrap{display:flex; align-items:center; gap:18px; flex-wrap:wrap; flex:1}
+.dw-donut{position:relative; width:176px; height:176px; flex:none}
+.dw-donut svg{display:block; overflow:visible}
+.dw-donut-center{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:2px; text-align:center; padding:0 16px;
+  pointer-events:none;
+}
+.dw-donut-center small{color:var(--muted); font-size:clamp(.6rem,1.2vw,.68rem); font-weight:600; line-height:1.25}
+.dw-donut-center strong{
+  font-size:clamp(.72rem,1.8vw,.86rem); font-variant-numeric:tabular-nums;
+  line-height:1.2; overflow-wrap:anywhere;
+}
+.dw-donut-seg{transition:stroke-dasharray .6s ease, transform .6s ease, stroke-width .25s ease, opacity .25s ease; cursor:pointer}
+.dw-donut-seg--wallet{stroke:var(--primary)}
+.dw-donut-seg--fund{stroke:var(--accent)}
+[data-theme="midnight"][data-mode="dark"] .dw-donut-seg--fund{stroke:#7186AD}
+.dw-donut-seg.is-dim{opacity:.15}
+.dw-donut-seg.is-selected{stroke-width:21}
+.dw-donut-seg:focus{outline:none}
+.dw-donut-seg:focus-visible{opacity:.75}
+.dw-donut-legend{display:flex; flex-direction:column; gap:10px}
+.dw-legend-item{
+  display:flex; flex-direction:column; gap:1px; font-size:.82rem; text-align:start;
+  background:none; border:0; padding:7px 9px; border-radius:12px; cursor:pointer; color:inherit;
+  transition:background-color .2s ease, opacity .25s ease;
+}
+.dw-legend-item:hover{background:var(--surface-2)}
+.dw-legend-item.is-active{background:var(--surface-2)}
+.dw-legend-item.is-dim{opacity:.45}
+.dw-legend-item .dw-lab{display:flex; align-items:center; gap:7px; color:var(--muted); font-weight:600}
+.dw-legend-item .dw-dot{width:9px; height:9px; border-radius:50%; flex:none}
+.dw-legend-item .dw-dot--wallet{background:var(--primary)}
+.dw-legend-item .dw-dot--fund{background:var(--accent)}
+[data-theme="midnight"][data-mode="dark"] .dw-legend-item .dw-dot--fund{background:#7186AD}
+.dw-legend-item strong{font-variant-numeric:tabular-nums; margin-inline-start:16px}

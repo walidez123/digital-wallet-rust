@@ -369,17 +369,17 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 /* Snapshot row (Thndr-style summary cards) */
 .snapshot-row{display:grid; grid-template-columns:1.15fr 1fr 1fr; gap:18px; margin-bottom:22px; align-items:stretch}
 .snapshot-row .panel{padding:20px 22px; display:flex; flex-direction:column}
-.donut-wrap{display:flex; align-items:center; gap:22px; flex-wrap:wrap; flex:1}
-.donut{position:relative; width:148px; height:148px; flex:none}
+.donut-wrap{display:flex; align-items:center; gap:18px; flex-wrap:wrap; flex:1}
+.donut{position:relative; width:176px; height:176px; flex:none}
 .donut svg{display:block; overflow:visible}
 .donut-center{
   position:absolute; inset:0; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; gap:2px; text-align:center; padding:0 18px;
+  align-items:center; justify-content:center; gap:2px; text-align:center; padding:0 16px;
   pointer-events:none;
 }
-.donut-center small{color:var(--muted); font-size:clamp(.62rem,1.4vw,.72rem); font-weight:600; line-height:1.25}
+.donut-center small{color:var(--muted); font-size:clamp(.6rem,1.2vw,.68rem); font-weight:600; line-height:1.25}
 .donut-center strong{
-  font-size:clamp(.78rem,2vw,.95rem); font-variant-numeric:tabular-nums;
+  font-size:clamp(.72rem,1.8vw,.86rem); font-variant-numeric:tabular-nums;
   line-height:1.2; overflow-wrap:anywhere;
 }
 .donut-seg{transition:stroke-dasharray .6s ease, transform .6s ease, stroke-width .25s ease, opacity .25s ease; cursor:pointer}
@@ -433,15 +433,29 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .bar{
   width:min(44px,80%); border-radius:calc(var(--radius-sm)) calc(var(--radius-sm)) 0 0;
   background:var(--bar, color-mix(in srgb,var(--primary) 72%,var(--surface)));
-  transition:height .5s cubic-bezier(.22,1,.36,1), background-color .2s;
-  min-height:6px; max-height:calc(100% - 30px);
+  transition:height .5s cubic-bezier(.22,1,.36,1), background-color .2s, filter .2s;
+  min-height:6px; max-height:calc(100% - 58px);
   transform-origin:bottom; animation:barGrow .55s cubic-bezier(.22,1,.36,1) both;
 }
 @keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.bar-col:hover .bar{background:var(--bar-hover, var(--primary))}
-.bar-col.selected .bar{background:var(--accent)}
+.bar-col:hover .bar,.bar-col.is-hover .bar{background:var(--bar-hover, var(--primary)); filter:brightness(1.1)}
+.bar-col.selected .bar{background:var(--accent); filter:none}
+.bar-col .bar-val{
+  font-size:.72rem; font-weight:800; color:var(--accent-text); line-height:1.1;
+  font-variant-numeric:tabular-nums; white-space:nowrap; min-height:15px;
+  opacity:0; transform:translateY(3px); transition:opacity .2s ease, transform .2s ease;
+}
+.bar-col:hover .bar-val,.bar-col.is-hover .bar-val,.bar-col.selected .bar-val{opacity:1; transform:none}
 .bar-col .day{font-size:.75rem; color:var(--muted); font-weight:600; padding-bottom:8px; white-space:nowrap}
-.bar-col.selected .day{color:var(--accent-text)}
+.bar-col.selected .day,.bar-col.is-hover .day{color:var(--accent-text)}
+.chart-tooltip{
+  position:fixed; z-index:250; pointer-events:none;
+  background:var(--ink); color:var(--bg); border-radius:10px;
+  padding:8px 12px; font-size:.8rem; line-height:1.45;
+  box-shadow:var(--shadow); max-width:240px;
+}
+.chart-tooltip strong{display:block; font-size:.82rem}
+.chart-tooltip span{opacity:.85; font-variant-numeric:tabular-nums}
 .chart-legend{display:flex; gap:18px; margin-top:12px; font-size:.8rem; color:var(--muted); flex-wrap:wrap}
 .chart-legend i{display:inline-block; width:11px;height:11px; border-radius:3px; margin-inline-end:6px; vertical-align:-1px}
 
@@ -722,6 +736,94 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .notif-dot{width:9px; height:9px; border-radius:50%; background:var(--accent); flex:none; margin-top:6px}
 .notif-empty{padding:22px 10px; text-align:center; color:var(--muted)}
 
+/* =============== PAGES: profile / notifications / auth =============== */
+body.auth-page .demo-bar .searchbox,
+body.auth-page #notifBtn,
+body.auth-page .top-user{display:none}
+a.top-user{text-decoration:none}
+.page-wrap{max-width:880px; margin:0 auto}
+.page-title{font-size:clamp(1.5rem,3vw,1.9rem); font-weight:700}
+.page-sub{color:var(--muted); margin-top:4px}
+.page-head{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:20px}
+.page-head .spacer{flex:1}
+.back-link{
+  display:inline-flex; align-items:center; gap:8px;
+  color:var(--accent-text); font-weight:700; text-decoration:none; font-size:.92rem;
+}
+.back-link svg.ic{width:18px; height:18px}
+.profile-hero{display:flex; align-items:center; gap:18px; flex-wrap:wrap}
+.avatar-lg{width:76px; height:76px; font-size:1.35rem}
+.form-grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+@media (max-width:640px){ .form-grid2{grid-template-columns:1fr} }
+.pref-row{display:flex; align-items:center; gap:16px; padding:15px 0; border-top:1px solid var(--line)}
+.pref-row:first-of-type{border-top:0}
+.pref-row .pref-text{flex:1; min-width:0}
+.pref-row .pref-text strong{display:block; font-size:.95rem}
+.pref-row .pref-text small{color:var(--muted); font-size:.82rem}
+.switch{position:relative; display:inline-flex; flex:none; cursor:pointer}
+.switch input{position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer}
+.switch .track{
+  width:48px; height:28px; border-radius:999px; flex:none;
+  background:var(--surface-2); border:1px solid var(--line); transition:background-color .25s ease;
+}
+.switch .track::after{
+  content:""; position:absolute; top:3px; inset-inline-start:3px;
+  width:20px; height:20px; border-radius:50%; background:var(--muted);
+  transition:transform .25s ease, background-color .25s ease;
+}
+.switch input:checked + .track{background:var(--primary)}
+.switch input:checked + .track::after{transform:translateX(20px); background:var(--primary-ink)}
+[dir="rtl"] .switch input:checked + .track::after{transform:translateX(-20px)}
+.switch input:focus-visible + .track{outline:3px solid var(--accent-text); outline-offset:2px}
+.btn-danger{
+  width:100%; padding:13px 20px; border-radius:var(--btn-radius);
+  border:1px solid var(--danger); color:var(--danger); background:transparent;
+  font-weight:800; transition:background-color .2s;
+}
+.btn-danger:hover{background:color-mix(in srgb,var(--danger) 10%,transparent)}
+a.btn-primary{text-decoration:none}
+.auth-wrap{max-width:460px; margin:30px auto 10px}
+.auth-head{text-align:center; margin-bottom:22px}
+.auth-head .page-title{margin-top:4px}
+.auth-alt{text-align:center; margin-top:16px; color:var(--muted); font-size:.9rem}
+.auth-alt a{color:var(--accent-text); font-weight:700; text-decoration:none}
+.auth-alt a:hover{text-decoration:underline}
+.check-row{display:flex; align-items:center; gap:9px; font-size:.9rem; color:var(--muted); cursor:pointer}
+.check-row input{width:17px; height:17px; accent-color:var(--primary); flex:none}
+.auth-between{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap}
+.pass-wrap{position:relative}
+.pass-wrap input{padding-inline-end:48px}
+.pass-toggle{
+  position:absolute; inset-inline-end:7px; top:50%; transform:translateY(-50%);
+  width:36px; height:36px; display:grid; place-items:center;
+  color:var(--muted); border-radius:8px;
+}
+.pass-toggle svg.ic{width:18px; height:18px}
+.otp-row{display:flex; gap:10px; justify-content:center; margin:20px 0 6px}
+.otp-input{
+  width:52px; height:60px; text-align:center;
+  font-size:1.3rem; font-weight:800; font-variant-numeric:tabular-nums;
+  border:1px solid var(--line); border-radius:14px; background:var(--surface-2);
+  transition:border-color .2s, box-shadow .2s;
+}
+.otp-input:focus{outline:none; border-color:var(--accent-text); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+@media (max-width:480px){ .otp-input{width:44px; height:52px} }
+.linklike{color:var(--accent-text); font-weight:700; padding:2px 4px}
+.linklike:disabled{color:var(--muted); cursor:wait; font-weight:600}
+.success-icon{
+  width:64px; height:64px; border-radius:50%; margin:0 auto 14px;
+  background:color-mix(in srgb,var(--success) 14%,transparent); color:var(--success);
+  display:grid; place-items:center;
+}
+.success-icon svg.ic{width:30px; height:30px}
+.center{text-align:center}
+.notif-viewall{
+  display:block; text-align:center; padding:12px 10px 8px;
+  color:var(--accent-text); font-weight:700; text-decoration:none; font-size:.9rem;
+  border-top:1px solid var(--line);
+}
+.notif-viewall:hover{text-decoration:underline}
+
 /* =============== RESPONSIVE =============== */
 @media (max-width:1180px){
   .layout{grid-template-columns:1fr}
@@ -786,6 +888,9 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
     <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.9 2-2 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.2 0-.8.7-1.5 1.5-1.5H17a4 4 0 0 0 4-4c0-4-4-8-9-8Z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="16.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 4.5 12 4.5 21.5 12 21.5 12 18 19.5 12 19.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m4 4 16 16"/><path d="M9.9 5.2A9.5 9.5 0 0 1 12 4.5c6 0 9.5 7.5 9.5 7.5a17.6 17.6 0 0 1-2.7 3.5M6.1 7.2A16.9 16.9 0 0 0 2.5 12S6 19.5 12 19.5c1.2 0 2.3-.3 3.4-.8"/></symbol>
     <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></symbol>
   </defs>
 </svg>
@@ -815,6 +920,7 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
     </div>
     <ul class="notif-list" id="notifList"></ul>
     <p class="notif-empty is-hidden" id="notifEmpty" data-i18n="notif.empty">You are all caught up.</p>
+    <a class="notif-viewall" href="#/notifications" id="notifViewAll" data-i18n="notif.viewAll">View all notifications</a>
   </section>
   </span>
 
@@ -822,11 +928,11 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
     <svg class="ic" aria-hidden="true"><use href="#i-sun" id="modeIcon"/></svg>
   </button>
 
-  <div class="top-user">
+  <a class="top-user" href="#/profile">
     <span class="avatar top-avatar" aria-hidden="true">SM</span>
     <span class="top-user-name" data-i18n="user.short">Sara M.</span>
     <svg class="ic chev" aria-hidden="true"><use href="#i-chevron"/></svg>
-  </div>
+  </a>
 
   <button type="button" class="lang-toggle" id="langToggleBtn" aria-label="Switch language / تبديل اللغة">العربية</button>
   </div>
@@ -896,7 +1002,7 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
         <div class="panel-head"><h2 id="snapTitle" data-i18n="snap.title">Snapshot</h2></div>
         <div class="donut-wrap">
           <div class="donut" id="donutBox" role="img" aria-label="Wallet balance and holiday fund">
-            <svg viewBox="0 0 140 140" width="148" height="148">
+            <svg viewBox="0 0 140 140" width="176" height="176">
               <circle cx="70" cy="70" r="54" fill="none" stroke="var(--surface-2)" stroke-width="16"/>
               <circle id="donutSegWallet" class="donut-seg donut-seg-wallet" cx="70" cy="70" r="54" fill="none" stroke-width="16" stroke-dasharray="339.3 0" transform="rotate(-90 70 70)" tabindex="0" role="button" data-slice="wallet" aria-pressed="false" aria-label="Wallet balance"><title id="donutTitleWallet">Wallet balance</title></circle>
               <circle id="donutSegFund" class="donut-seg donut-seg-fund" cx="70" cy="70" r="54" fill="none" stroke-width="16" stroke-dasharray="0 339.3" transform="rotate(-90 70 70)" tabindex="0" role="button" data-slice="fund" aria-pressed="false" aria-label="Holiday fund"><title id="donutTitleFund">Holiday fund</title></circle>
@@ -1101,6 +1207,270 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 
     <p class="app-footer" data-i18n="footer.note">Sahl themes demo — switch the theme, flip light/dark, then try العربية. Everything stays in one file.</p>
     </div>
+
+    <!-- ===== Profile page ===== -->
+    <section class="page-wrap is-hidden" id="viewProfile" aria-labelledby="profileTitle">
+      <div class="page-head">
+        <a class="back-link" href="#/"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg><span data-i18n="page.back">Back to dashboard</span></a>
+      </div>
+      <div class="col">
+        <section class="panel">
+          <div class="profile-hero">
+            <span class="avatar avatar-lg" aria-hidden="true">SM</span>
+            <div>
+              <h1 class="page-title" id="profileNameDisplay">Sara Mahmoud</h1>
+              <p class="page-sub" data-i18n="profile.member">Personal account · Member since 2023</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2 data-i18n="profile.details">Personal details</h2></div>
+          <p class="form-error" id="profileError" role="alert"></p>
+          <form id="profileForm" novalidate>
+            <div class="form-grid2">
+              <div class="field">
+                <label for="profileName" data-i18n="register.name">Full name</label>
+                <input type="text" id="profileName" value="Sara Mahmoud" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="profilePhone" data-i18n="register.phone">Phone number</label>
+                <input type="tel" id="profilePhone" value="+20 100 000 0000" autocomplete="tel">
+              </div>
+            </div>
+            <div class="field">
+              <label for="profileEmail" data-i18n="login.email">Email</label>
+              <input type="email" id="profileEmail" value="sara@example.com" autocomplete="email">
+            </div>
+            <button type="submit" class="btn-primary"><span data-i18n="profile.save">Save changes</span></button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2 data-i18n="profile.accountTitle">Account</h2></div>
+          <div class="sum-row"><span class="lab" data-i18n="profile.accountId">Account ID</span><span class="val">SAHL-4021</span></div>
+          <div class="sum-row"><span class="lab" data-i18n="profile.type">Account type</span><span class="val" data-i18n="user.plan">Personal account</span></div>
+          <div class="sum-row"><span class="lab" data-i18n="login.email">Email</span><span class="val" id="profileEmailDisplay">sara@example.com</span></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2 data-i18n="prefs.title">Preferences</h2></div>
+          <div class="pref-row">
+            <div class="pref-text"><strong data-i18n="pref.email.title">Email notifications</strong><small data-i18n="pref.email.desc">Get transaction alerts by email.</small></div>
+            <label class="switch"><input type="checkbox" id="prefEmailNotif" checked><span class="track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text"><strong data-i18n="pref.sms.title">SMS alerts</strong><small data-i18n="pref.sms.desc">Get a text for large payments.</small></div>
+            <label class="switch"><input type="checkbox" id="prefSmsNotif"><span class="track"></span></label>
+          </div>
+          <div class="pref-row">
+            <div class="pref-text"><strong data-i18n="pref.dark.title">Dark mode</strong><small data-i18n="pref.dark.desc">Use the dark theme everywhere.</small></div>
+            <label class="switch"><input type="checkbox" id="prefDarkMode"><span class="track"></span></label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2 data-i18n="security.title">Security</h2></div>
+          <p class="form-error" id="securityError" role="alert"></p>
+          <form id="securityForm" novalidate>
+            <div class="field">
+              <label for="securityCurrent" data-i18n="security.current">Current password</label>
+              <div class="pass-wrap">
+                <input type="password" id="securityCurrent" autocomplete="current-password">
+                <button type="button" class="pass-toggle" data-pass-target="securityCurrent" aria-label="Show password" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+              </div>
+            </div>
+            <div class="form-grid2">
+              <div class="field">
+                <label for="securityNew" data-i18n="security.new">New password</label>
+                <div class="pass-wrap">
+                  <input type="password" id="securityNew" autocomplete="new-password">
+                  <button type="button" class="pass-toggle" data-pass-target="securityNew" aria-label="Show password" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="securityConfirm" data-i18n="register.confirm">Confirm new password</label>
+                <div class="pass-wrap">
+                  <input type="password" id="securityConfirm" autocomplete="new-password">
+                  <button type="button" class="pass-toggle" data-pass-target="securityConfirm" aria-label="Show password" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary"><span data-i18n="security.save">Update password</span></button>
+          </form>
+        </section>
+
+        <button type="button" class="btn-danger" id="logoutBtn" data-i18n="profile.logout">Log out</button>
+      </div>
+    </section>
+
+    <!-- ===== Notifications page ===== -->
+    <section class="page-wrap is-hidden" id="viewNotifications" aria-labelledby="notifPageTitle">
+      <div class="page-head">
+        <a class="back-link" href="#/"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg><span data-i18n="page.back">Back to dashboard</span></a>
+        <span class="spacer"></span>
+        <button type="button" class="notif-markall" id="notifPageMarkAll" data-i18n="notif.markAll">Mark all as read</button>
+      </div>
+      <h1 class="page-title" id="notifPageTitle" data-i18n="notif.title" style="margin-bottom:18px">Notifications</h1>
+      <section class="panel">
+        <ul class="notif-list" id="notifPageList"></ul>
+        <p class="notif-empty is-hidden" id="notifPageEmpty" data-i18n="notif.empty">You are all caught up.</p>
+      </section>
+    </section>
+
+    <!-- ===== Login page ===== -->
+    <section class="auth-wrap is-hidden" id="viewLogin" aria-labelledby="loginTitle">
+      <div class="auth-head">
+        <h1 class="page-title" id="loginTitle" data-i18n="login.title">Welcome back</h1>
+        <p class="page-sub" data-i18n="login.sub">Sign in to your Sahl account.</p>
+      </div>
+      <section class="panel">
+        <p class="form-error" id="loginError" role="alert"></p>
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginEmail" data-i18n="login.email">Email</label>
+            <input type="email" id="loginEmail" autocomplete="email" placeholder="sara@example.com">
+          </div>
+          <div class="field">
+            <label for="loginPassword" data-i18n="login.password">Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="loginPassword" autocomplete="current-password">
+              <button type="button" class="pass-toggle" data-pass-target="loginPassword" aria-label="Show password" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+            </div>
+          </div>
+          <div class="auth-between">
+            <label class="check-row"><input type="checkbox" id="loginRemember" checked><span data-i18n="login.remember">Remember me</span></label>
+            <a class="back-link" href="#/reset" data-i18n="login.forgot">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn-primary"><span data-i18n="login.submit">Sign in</span></button>
+        </form>
+        <p class="auth-alt"><span data-i18n="login.noAccount">New to Sahl?</span> <a href="#/register" data-i18n="login.createLink">Create an account</a></p>
+        <p class="form-hint" data-i18n="auth.demoHint">Demo only — any email and a 6+ character password work.</p>
+      </section>
+    </section>
+
+    <!-- ===== Register page ===== -->
+    <section class="auth-wrap is-hidden" id="viewRegister" aria-labelledby="registerTitle">
+      <div class="auth-head">
+        <h1 class="page-title" id="registerTitle" data-i18n="register.title">Create your account</h1>
+        <p class="page-sub" data-i18n="register.sub">Send, receive, and save — in one wallet.</p>
+      </div>
+      <section class="panel">
+        <p class="form-error" id="registerError" role="alert"></p>
+        <form id="registerForm" novalidate>
+          <div class="field">
+            <label for="regName" data-i18n="register.name">Full name</label>
+            <input type="text" id="regName" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="regEmail" data-i18n="login.email">Email</label>
+            <input type="email" id="regEmail" autocomplete="email" placeholder="sara@example.com">
+          </div>
+          <div class="field">
+            <label for="regPhone" data-i18n="register.phone">Phone number</label>
+            <input type="tel" id="regPhone" autocomplete="tel">
+          </div>
+          <div class="form-grid2">
+            <div class="field">
+              <label for="regPassword" data-i18n="login.password">Password</label>
+              <div class="pass-wrap">
+                <input type="password" id="regPassword" autocomplete="new-password">
+                <button type="button" class="pass-toggle" data-pass-target="regPassword" aria-label="Show password" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="regConfirm" data-i18n="register.confirm">Confirm password</label>
+              <div class="pass-wrap">
+                <input type="password" id="regConfirm" autocomplete="new-password">
+                <button type="button" class="pass-toggle" data-pass-target="regConfirm" aria-label="Show password" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="auth-between">
+            <label class="check-row"><input type="checkbox" id="regTerms"><span data-i18n="register.terms">I agree to the terms</span></label>
+          </div>
+          <button type="submit" class="btn-primary"><span data-i18n="register.submit">Create account</span></button>
+        </form>
+        <p class="auth-alt"><span data-i18n="register.haveAccount">Already have an account?</span> <a href="#/login" data-i18n="login.submit">Sign in</a></p>
+      </section>
+    </section>
+
+    <!-- ===== Reset password page ===== -->
+    <section class="auth-wrap is-hidden" id="viewReset" aria-labelledby="resetTitle">
+      <div class="auth-head">
+        <h1 class="page-title" id="resetTitle" data-i18n="reset.title">Reset your password</h1>
+        <p class="page-sub" data-i18n="reset.sub">We will email you a 6-digit reset code.</p>
+      </div>
+      <section class="panel">
+        <div id="resetStep1">
+          <p class="form-error" id="resetError" role="alert"></p>
+          <form id="resetForm" novalidate>
+            <div class="field">
+              <label for="resetEmail" data-i18n="login.email">Email</label>
+              <input type="email" id="resetEmail" autocomplete="email" placeholder="sara@example.com">
+            </div>
+            <button type="submit" class="btn-primary"><span data-i18n="reset.submit">Send reset code</span></button>
+          </form>
+        </div>
+        <div id="resetStep2" class="is-hidden">
+          <p class="form-hint" id="resetStep2Hint" style="text-align:start;margin:0 0 14px"></p>
+          <p class="form-error" id="resetError2" role="alert"></p>
+          <form id="resetForm2" novalidate>
+            <div class="field">
+              <label for="resetCode" data-i18n="reset.code">Reset code</label>
+              <input type="text" id="resetCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="text-align:center;font-size:1.15rem;letter-spacing:.35em;font-weight:700">
+            </div>
+            <div class="field">
+              <label for="resetNewPass" data-i18n="security.new">New password</label>
+              <div class="pass-wrap">
+                <input type="password" id="resetNewPass" autocomplete="new-password">
+                <button type="button" class="pass-toggle" data-pass-target="resetNewPass" aria-label="Show password" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="resetConfirmPass" data-i18n="register.confirm">Confirm password</label>
+              <div class="pass-wrap">
+                <input type="password" id="resetConfirmPass" autocomplete="new-password">
+                <button type="button" class="pass-toggle" data-pass-target="resetConfirmPass" aria-label="Show password" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary"><span data-i18n="reset.newSubmit">Set new password</span></button>
+          </form>
+        </div>
+        <div id="resetSuccess" class="is-hidden center">
+          <span class="success-icon"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <h2 data-i18n="reset.doneTitle">Password updated</h2>
+          <p class="page-sub" data-i18n="reset.doneBody">Your password has been reset. Sign in with your new password.</p>
+          <a class="btn-primary" href="#/login" style="margin-top:16px"><span data-i18n="reset.toLogin">Back to sign in</span></a>
+        </div>
+        <p class="auth-alt"><a href="#/login" data-i18n="reset.back">Back to sign in</a></p>
+      </section>
+    </section>
+
+    <!-- ===== Verify email page ===== -->
+    <section class="auth-wrap is-hidden" id="viewVerify" aria-labelledby="verifyTitle">
+      <div class="auth-head">
+        <h1 class="page-title" id="verifyTitle" data-i18n="verify.title">Check your email</h1>
+        <p class="page-sub"><span data-i18n="verify.subPrefix">We sent a 6-digit code to</span> <strong id="verifyEmailEcho" dir="ltr">sara@example.com</strong></p>
+      </div>
+      <section class="panel">
+        <p class="form-error" id="verifyError" role="alert"></p>
+        <form id="verifyForm" novalidate>
+          <div class="otp-row" id="otpRow" role="group" aria-label="Verification code">
+            <input class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1">
+            <input class="otp-input" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input class="otp-input" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+            <input class="otp-input" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+            <input class="otp-input" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+            <input class="otp-input" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+          </div>
+          <button type="submit" class="btn-primary" id="verifyBtn" disabled><span data-i18n="verify.submit">Verify email</span></button>
+        </form>
+        <p class="auth-alt"><span data-i18n="verify.didnt">Didn't get it?</span>
+          <button type="button" class="linklike" id="resendBtn" disabled>Resend code</button></p>
+        <p class="auth-alt"><a href="#/login" data-i18n="reset.back">Back to sign in</a></p>
+      </section>
+    </section>
   </main>
 </div>
 </div>
@@ -1124,6 +1494,8 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
     <button type="button" id="zoomInBtn" data-i18n-aria="zoom.in" aria-label="Zoom in">+</button>
   </div>
 </div>
+
+<div class="chart-tooltip is-hidden" id="chartTip" role="tooltip"><strong id="chartTipTitle"></strong><span id="chartTipBody"></span></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite">
   <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span id="toastText"></span>
@@ -1157,7 +1529,7 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
       'income.label': 'Money in', 'spending.label': 'Money out', 'thisMonth': 'this month',
       'chart.title': 'Spending this week', 'chart.sub': 'Last 7 days — select a bar for its total',
       'chart.total': '7-day total', 'chart.legendDay': 'Day', 'chart.legendSelected': 'Selected',
-      'chart.dayOf': '{day} total',
+      'chart.dayOf': '{day} total', 'chart.ofWeek': '{pct} of week total',
       'tx.title': 'Recent activity', 'tx.empty': 'No transactions match your search.',
       'tx.count.one': '{n} transaction', 'tx.count.other': '{n} transactions',
       'filter.all': 'All', 'filter.in': 'Money in', 'filter.out': 'Money out',
@@ -1184,6 +1556,43 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
       'notif.goal.title': 'Holiday fund', 'notif.goal.body': 'You are getting closer to your EGP 20,000 goal.',
       'notif.card.title': 'Card payment', 'notif.card.body': 'EGP 842 was paid with your main card ending 4021.',
       'notif.security.title': 'Security alert', 'notif.security.body': 'A new sign-in was detected on this device.',
+      'notif.viewAll': 'View all notifications',
+      'page.back': 'Back to dashboard',
+      'login.title': 'Welcome back', 'login.sub': 'Sign in to your Sahl account.',
+      'login.email': 'Email', 'login.password': 'Password', 'login.remember': 'Remember me',
+      'login.forgot': 'Forgot password?', 'login.submit': 'Sign in',
+      'login.noAccount': 'New to Sahl?', 'login.createLink': 'Create an account',
+      'login.welcomeToast': 'Welcome back, Sara.',
+      'register.title': 'Create your account', 'register.sub': 'Send, receive, and save — in one wallet.',
+      'register.name': 'Full name', 'register.phone': 'Phone number', 'register.confirm': 'Confirm password',
+      'register.terms': 'I agree to the terms', 'register.submit': 'Create account',
+      'register.haveAccount': 'Already have an account?',
+      'auth.demoHint': 'Demo only — any email and a 6+ character password work.',
+      'auth.errEmail': 'Enter a valid email address.', 'auth.errPassword': 'Password is too short.',
+      'auth.errRequired': 'Please fill in all fields.', 'auth.errMatch': 'Passwords do not match.',
+      'auth.errCode': 'Enter the 6-digit code.', 'auth.errTerms': 'Please accept the terms to continue.',
+      'pass.show': 'Show password', 'pass.hide': 'Hide password',
+      'reset.title': 'Reset your password', 'reset.sub': 'We will email you a 6-digit reset code.',
+      'reset.submit': 'Send reset code', 'reset.code': 'Reset code',
+      'reset.step2hint': 'Enter the code we sent to {email}, then choose a new password.',
+      'reset.newSubmit': 'Set new password', 'reset.doneTitle': 'Password updated',
+      'reset.doneBody': 'Your password has been reset. Sign in with your new password.',
+      'reset.toLogin': 'Back to sign in', 'reset.back': 'Back to sign in',
+      'reset.toastSent': 'Reset code sent to your email.',
+      'verify.title': 'Check your email', 'verify.subPrefix': 'We sent a 6-digit code to',
+      'verify.submit': 'Verify email', 'verify.didnt': "Didn't get it?",
+      'verify.resend': 'Resend code', 'verify.resendIn': 'Resend in {s}s',
+      'verify.toastResent': 'A new code was sent.', 'verify.toastOk': 'Email verified — welcome to Sahl.',
+      'profile.member': 'Personal account · Member since 2023', 'profile.details': 'Personal details',
+      'profile.save': 'Save changes', 'profile.saved': 'Profile saved.',
+      'profile.accountTitle': 'Account', 'profile.accountId': 'Account ID', 'profile.type': 'Account type',
+      'profile.logout': 'Log out', 'profile.logoutToast': 'You have been logged out.',
+      'prefs.title': 'Preferences',
+      'pref.email.title': 'Email notifications', 'pref.email.desc': 'Get transaction alerts by email.',
+      'pref.sms.title': 'SMS alerts', 'pref.sms.desc': 'Get a text for large payments.',
+      'pref.dark.title': 'Dark mode', 'pref.dark.desc': 'Use the dark theme everywhere.',
+      'security.title': 'Security', 'security.current': 'Current password',
+      'security.new': 'New password', 'security.save': 'Update password', 'profile.passwordSaved': 'Password updated.',
       'snap.title': 'Snapshot', 'snap.totalLabel': 'Total assets',
       'snap.wallet': 'Wallet balance', 'snap.fund': 'Holiday fund',
       'sum.title': 'Account summary', 'sum.colItem': 'Item', 'sum.colValue': 'Value',
@@ -1235,7 +1644,7 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
       'income.label': 'الدخل', 'spending.label': 'المصروفات', 'thisMonth': 'هذا الشهر',
       'chart.title': 'إنفاق هذا الأسبوع', 'chart.sub': 'آخر ٧ أيام — اختر عموداً لعرض إجماليه',
       'chart.total': 'إجمالي ٧ أيام', 'chart.legendDay': 'اليوم', 'chart.legendSelected': 'المحدد',
-      'chart.dayOf': 'إجمالي {day}',
+      'chart.dayOf': 'إجمالي {day}', 'chart.ofWeek': '{pct} من إجمالي الأسبوع',
       'tx.title': 'أحدث المعاملات', 'tx.empty': 'لا توجد معاملات مطابقة لبحثك.',
       'tx.count.one': 'معاملة واحدة', 'tx.count.other': '{n} معاملة',
       'filter.all': 'الكل', 'filter.in': 'الوارد', 'filter.out': 'الصادر',
@@ -1262,6 +1671,43 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
       'notif.goal.title': 'صندوق الإجازة', 'notif.goal.body': 'أنت تقترب من هدفك البالغ ٢٠٬٠٠٠ ج.م.',
       'notif.card.title': 'دفعة بالبطاقة', 'notif.card.body': 'تم دفع ٨٤٢ ج.م. ببطاقتك الرئيسية المنتهية بـ 4021.',
       'notif.security.title': 'تنبيه أمني', 'notif.security.body': 'تم اكتشاف تسجيل دخول جديد على هذا الجهاز.',
+      'notif.viewAll': 'عرض كل الإشعارات',
+      'page.back': 'العودة إلى لوحة التحكم',
+      'login.title': 'مرحباً بعودتك', 'login.sub': 'سجّل الدخول إلى حساب سهل.',
+      'login.email': 'البريد الإلكتروني', 'login.password': 'كلمة المرور', 'login.remember': 'تذكّرني',
+      'login.forgot': 'نسيت كلمة المرور؟', 'login.submit': 'تسجيل الدخول',
+      'login.noAccount': 'جديد في سهل؟', 'login.createLink': 'أنشئ حساباً',
+      'login.welcomeToast': 'مرحباً بعودتك يا سارة.',
+      'register.title': 'أنشئ حسابك', 'register.sub': 'أرسل واستلم ووفّر — في محفظة واحدة.',
+      'register.name': 'الاسم الكامل', 'register.phone': 'رقم الهاتف', 'register.confirm': 'تأكيد كلمة المرور',
+      'register.terms': 'أوافق على الشروط', 'register.submit': 'إنشاء الحساب',
+      'register.haveAccount': 'لديك حساب بالفعل؟',
+      'auth.demoHint': 'عرض تجريبي — أي بريد وكلمة مرور من ٦ أحرف تعمل.',
+      'auth.errEmail': 'أدخل بريداً إلكترونياً صحيحاً.', 'auth.errPassword': 'كلمة المرور قصيرة جداً.',
+      'auth.errRequired': 'يرجى ملء كل الحقول.', 'auth.errMatch': 'كلمتا المرور غير متطابقتين.',
+      'auth.errCode': 'أدخل الرمز المكون من ٦ أرقام.', 'auth.errTerms': 'يرجى قبول الشروط للمتابعة.',
+      'pass.show': 'إظهار كلمة المرور', 'pass.hide': 'إخفاء كلمة المرور',
+      'reset.title': 'إعادة تعيين كلمة المرور', 'reset.sub': 'سنرسل إليك رمز إعادة تعيين من ٦ أرقام.',
+      'reset.submit': 'إرسال رمز إعادة التعيين', 'reset.code': 'رمز إعادة التعيين',
+      'reset.step2hint': 'أدخل الرمز المرسل إلى {email} ثم اختر كلمة مرور جديدة.',
+      'reset.newSubmit': 'تعيين كلمة مرور جديدة', 'reset.doneTitle': 'تم تحديث كلمة المرور',
+      'reset.doneBody': 'تمت إعادة تعيين كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.',
+      'reset.toLogin': 'العودة لتسجيل الدخول', 'reset.back': 'العودة لتسجيل الدخول',
+      'reset.toastSent': 'تم إرسال رمز إعادة التعيين إلى بريدك.',
+      'verify.title': 'تحقق من بريدك', 'verify.subPrefix': 'أرسلنا رمزاً من ٦ أرقام إلى',
+      'verify.submit': 'تأكيد البريد', 'verify.didnt': 'لم يصلك الرمز؟',
+      'verify.resend': 'إعادة إرسال الرمز', 'verify.resendIn': 'إعادة الإرسال بعد {s} ث',
+      'verify.toastResent': 'تم إرسال رمز جديد.', 'verify.toastOk': 'تم تأكيد البريد — مرحباً بك في سهل.',
+      'profile.member': 'حساب شخصي · عضو منذ 2023', 'profile.details': 'البيانات الشخصية',
+      'profile.save': 'حفظ التغييرات', 'profile.saved': 'تم حفظ الملف الشخصي.',
+      'profile.accountTitle': 'الحساب', 'profile.accountId': 'رقم الحساب', 'profile.type': 'نوع الحساب',
+      'profile.logout': 'تسجيل الخروج', 'profile.logoutToast': 'تم تسجيل خروجك.',
+      'prefs.title': 'التفضيلات',
+      'pref.email.title': 'إشعارات البريد', 'pref.email.desc': 'تلقَّ تنبيهات المعاملات بالبريد.',
+      'pref.sms.title': 'تنبيهات SMS', 'pref.sms.desc': 'تلقَّ رسالة نصية للدفعات الكبيرة.',
+      'pref.dark.title': 'الوضع الداكن', 'pref.dark.desc': 'استخدم السمة الداكنة في كل مكان.',
+      'security.title': 'الأمان', 'security.current': 'كلمة المرور الحالية',
+      'security.new': 'كلمة المرور الجديدة', 'security.save': 'تحديث كلمة المرور', 'profile.passwordSaved': 'تم تحديث كلمة المرور.',
       'snap.title': 'ملخص', 'snap.totalLabel': 'إجمالي الأصول',
       'snap.wallet': 'رصيد المحفظة', 'snap.fund': 'صندوق الإجازة',
       'sum.title': 'ملخص الحساب', 'sum.colItem': 'البند', 'sum.colValue': 'القيمة',
@@ -1384,39 +1830,109 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
     renderDonut();
   }
 
+  var chartPreviewDay = null;
+  var chartShownAmount = 0;
+  var chartAnimFrame = null;
+  function chartDayDate(i) {
+    var d = new Date();
+    d.setDate(d.getDate() - (6 - i));
+    return d;
+  }
+  function animateChartTotal(to) {
+    var el = $('chartTotal');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      chartShownAmount = to;
+      el.textContent = fmtMoney(to);
+      return;
+    }
+    cancelAnimationFrame(chartAnimFrame);
+    var from = chartShownAmount, start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / 350);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmtMoney(Math.round((from + (to - from) * eased) * 100) / 100);
+      if (p < 1) chartAnimFrame = requestAnimationFrame(step);
+      else chartShownAmount = to;
+    }
+    chartAnimFrame = requestAnimationFrame(step);
+  }
+  function setChartDisplay() {
+    var sum = CHART_VALUES.reduce(function (a, b) { return a + b; }, 0);
+    if (chartPreviewDay !== null) {
+      $('chartTotalLabel').textContent = t('chart.dayOf', {
+        day: new Intl.DateTimeFormat(locale(), { weekday: 'long', day: 'numeric', month: 'short' }).format(chartDayDate(chartPreviewDay))
+      });
+      animateChartTotal(CHART_VALUES[chartPreviewDay]);
+    } else if (state.selectedDay === 6 && $('chart').dataset.touched !== '1') {
+      $('chartTotalLabel').textContent = t('chart.total');
+      animateChartTotal(sum);
+    } else {
+      $('chartTotalLabel').textContent = t('chart.dayOf', {
+        day: new Intl.DateTimeFormat(locale(), { weekday: 'long', day: 'numeric', month: 'short' }).format(chartDayDate(state.selectedDay))
+      });
+      animateChartTotal(CHART_VALUES[state.selectedDay]);
+    }
+  }
+  function setChartPreview(i) {
+    chartPreviewDay = i;
+    document.querySelectorAll('#chart .bar-col').forEach(function (c, idx) {
+      c.classList.toggle('is-hover', idx === i);
+    });
+    setChartDisplay();
+  }
+  function hideChartTip() { $('chartTip').classList.add('is-hidden'); }
+  function showChartTip(i, x, y) {
+    var sum = CHART_VALUES.reduce(function (a, b) { return a + b; }, 0);
+    $('chartTipTitle').textContent = new Intl.DateTimeFormat(locale(), { weekday: 'long', day: 'numeric', month: 'short' }).format(chartDayDate(i));
+    $('chartTipBody').textContent = fmtMoney(CHART_VALUES[i]) + ' · ' +
+      t('chart.ofWeek', { pct: new Intl.NumberFormat(locale(), { style: 'percent', maximumFractionDigits: 0 }).format(sum ? CHART_VALUES[i] / sum : 0) });
+    var tip = $('chartTip');
+    tip.classList.remove('is-hidden');
+    var pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = x + pad;
+    if (left + w > window.innerWidth - 8) left = x - w - pad;
+    var top = y + pad;
+    if (top + h > window.innerHeight - 8) top = y - h - pad;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
   function renderChart() {
+    chartPreviewDay = null;
+    hideChartTip();
     var chart = $('chart');
     chart.innerHTML = '';
     var max = Math.max.apply(null, CHART_VALUES);
-    var sum = CHART_VALUES.reduce(function (a, b) { return a + b; }, 0);
     CHART_VALUES.forEach(function (val, i) {
-      var d = new Date(); d.setDate(d.getDate() - (6 - i));
+      var d = chartDayDate(i);
       var dayLabel = new Intl.DateTimeFormat(locale(), { weekday: 'short' }).format(d);
       var col = document.createElement('button');
       col.type = 'button';
       col.className = 'bar-col' + (i === state.selectedDay ? ' selected' : '');
       col.setAttribute('aria-pressed', i === state.selectedDay ? 'true' : 'false');
       col.setAttribute('aria-label', fmtDate(d) + ': ' + fmtMoney(val));
-      col.innerHTML = '<span class="bar" style="height:' + Math.max(4, Math.round(val / max * 100)) + '%"></span>' +
+      col.innerHTML = '<span class="bar-val">' + fmtMoney0(val) + '</span>' +
+                      '<span class="bar" style="height:' + Math.max(4, Math.round(val / max * 100)) + '%"></span>' +
                       '<span class="day">' + dayLabel + '</span>';
       col.addEventListener('click', function () {
-        state.selectedDay = i;
+        if (state.selectedDay === i && chart.dataset.touched === '1') {
+          state.selectedDay = 6;
+          chart.dataset.touched = '';
+        } else {
+          state.selectedDay = i;
+          chart.dataset.touched = '1';
+        }
         renderChart();
       });
+      col.addEventListener('mouseenter', function (e) { setChartPreview(i); showChartTip(i, e.clientX, e.clientY); });
+      col.addEventListener('mousemove', function (e) { showChartTip(i, e.clientX, e.clientY); });
+      col.addEventListener('mouseleave', function () { setChartPreview(null); hideChartTip(); });
+      col.addEventListener('focus', function () { setChartPreview(i); });
+      col.addEventListener('blur', function () { setChartPreview(null); hideChartTip(); });
       chart.appendChild(col);
     });
     if (state.selectedDay === null || state.selectedDay === undefined) state.selectedDay = 6;
-    var selDate = new Date(); selDate.setDate(selDate.getDate() - (6 - state.selectedDay));
-    var selVal = CHART_VALUES[state.selectedDay];
-    if (state.selectedDay === 6 && chart.dataset.touched !== '1') {
-      $('chartTotalLabel').textContent = t('chart.total');
-      $('chartTotal').textContent = fmtMoney(sum);
-    } else {
-      $('chartTotalLabel').textContent = t('chart.dayOf', {
-        day: new Intl.DateTimeFormat(locale(), { weekday: 'long', day: 'numeric', month: 'short' }).format(selDate)
-      });
-      $('chartTotal').textContent = fmtMoney(selVal);
-    }
+    setChartDisplay();
   }
 
   function txTitle(tx) { return tx.nameKey ? t(tx.nameKey) : t(tx.cat); }
@@ -1483,6 +1999,8 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
     var dark = state.mode === 'dark';
     $('modeIcon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
     $('modeBtn').setAttribute('aria-label', dark ? t('mode.toLight') : t('mode.toDark'));
+    var prefDark = $('prefDarkMode');
+    if (prefDark) prefDark.checked = dark;
   }
 
   function applyStaticI18n() {
@@ -1533,6 +2051,7 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
     applyStaticI18n();
     renderAll();
     renderNotifications();
+    syncPassToggleLabels();
     applyZoom();
     $('langToggleBtn').textContent = state.lang === 'ar' ? 'EN' : 'العربية';
     $('skStatusText').textContent = t('loading.app');
@@ -1587,8 +2106,21 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
     refreshTransactions(240);
   });
 
-  /* Chart: remember user picked a day (so total label stays on that day) */
-  $('chart').addEventListener('click', function () { $('chart').dataset.touched = '1'; });
+  /* Chart keyboard navigation: arrows move between bars (direction-aware in RTL) */
+  $('chart').addEventListener('keydown', function (e) {
+    if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) === -1) return;
+    var cols = Array.prototype.slice.call($('chart').querySelectorAll('.bar-col'));
+    var idx = cols.indexOf(document.activeElement);
+    if (idx === -1) return;
+    var rtl = root.dir === 'rtl';
+    var next = idx;
+    if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = cols.length - 1;
+    else if ((e.key === 'ArrowRight' && !rtl) || (e.key === 'ArrowLeft' && rtl)) next = Math.min(cols.length - 1, idx + 1);
+    else next = Math.max(0, idx - 1);
+    e.preventDefault();
+    cols[next].focus();
+  });
 
   /* ---------- Send form ---------- */
   function parseAmount(raw) {
@@ -1759,29 +2291,39 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
     { icon: 'i-bell', tone: '', titleKey: 'notif.security.title', bodyKey: 'notif.security.body', timeKey: 'notif.t3d', unread: false }
   ];
   var notifOpen = false;
+  function buildNotifItem(n) {
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'notif-item' + (n.unread ? '' : ' is-read');
+    b.innerHTML =
+      '<span class="notif-ic' + (n.tone ? ' notif-ic--' + n.tone : '') + '" aria-hidden="true">' +
+        '<svg class="ic"><use href="#' + n.icon + '"/></svg></span>' +
+      '<span class="notif-main"><span class="notif-title"></span><span class="notif-body"></span><span class="notif-time"></span></span>' +
+      '<span class="notif-dot" aria-hidden="true"></span>';
+    b.querySelector('.notif-title').textContent = n.titleText || t(n.titleKey);
+    b.querySelector('.notif-body').textContent = n.bodyText || t(n.bodyKey);
+    b.querySelector('.notif-time').textContent = t(n.timeKey);
+    b.addEventListener('click', function () {
+      if (n.unread) { n.unread = false; renderNotifications(); }
+    });
+    li.appendChild(b);
+    return li;
+  }
   function renderNotifications() {
+    /* Dropdown list */
     var list = $('notifList');
     list.innerHTML = '';
+    /* Full notifications page list (shares the same data) */
+    var pageList = $('notifPageList');
+    if (pageList) pageList.innerHTML = '';
     notifications.forEach(function (n) {
-      var li = document.createElement('li');
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'notif-item' + (n.unread ? '' : ' is-read');
-      b.innerHTML =
-        '<span class="notif-ic' + (n.tone ? ' notif-ic--' + n.tone : '') + '" aria-hidden="true">' +
-          '<svg class="ic"><use href="#' + n.icon + '"/></svg></span>' +
-        '<span class="notif-main"><span class="notif-title"></span><span class="notif-body"></span><span class="notif-time"></span></span>' +
-        '<span class="notif-dot" aria-hidden="true"></span>';
-      b.querySelector('.notif-title').textContent = n.titleText || t(n.titleKey);
-      b.querySelector('.notif-body').textContent = n.bodyText || t(n.bodyKey);
-      b.querySelector('.notif-time').textContent = t(n.timeKey);
-      b.addEventListener('click', function () {
-        if (n.unread) { n.unread = false; renderNotifications(); }
-      });
-      li.appendChild(b);
-      list.appendChild(li);
+      list.appendChild(buildNotifItem(n));
+      if (pageList) pageList.appendChild(buildNotifItem(n));
     });
     $('notifEmpty').classList.toggle('is-hidden', notifications.length > 0);
+    var pageEmpty = $('notifPageEmpty');
+    if (pageEmpty) pageEmpty.classList.toggle('is-hidden', notifications.length > 0);
     var unread = notifications.filter(function (n) { return n.unread; }).length;
     var badge = $('notifBadge');
     badge.textContent = new Intl.NumberFormat(locale()).format(unread);
@@ -1809,15 +2351,206 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
       $('notifBtn').focus();
     }
   });
-  $('notifMarkAll').addEventListener('click', function () {
+  function markAllNotificationsRead() {
     notifications.forEach(function (n) { n.unread = false; });
     renderNotifications();
     showToast(t('notif.toastRead'));
-  });
+  }
+  $('notifMarkAll').addEventListener('click', markAllNotificationsRead);
+  $('notifPageMarkAll').addEventListener('click', markAllNotificationsRead);
   function addNotification(titleText, bodyText, icon) {
     notifications.unshift({ icon: icon || 'i-bell', tone: '', titleText: titleText, bodyText: bodyText, timeKey: 'notif.now', unread: true });
     renderNotifications();
   }
+
+  /* ---------- Pages: routing, auth, profile ---------- */
+  var VIEW_IDS = { dashboard: 'appContent', profile: 'viewProfile', notifications: 'viewNotifications', login: 'viewLogin', register: 'viewRegister', reset: 'viewReset', verify: 'viewVerify' };
+  var AUTH_VIEWS = ['login', 'register', 'reset', 'verify'];
+  var resendTimer = null;
+
+  function showView(name) {
+    document.body.classList.toggle('auth-page', AUTH_VIEWS.indexOf(name) > -1);
+    Object.keys(VIEW_IDS).forEach(function (k) {
+      $(VIEW_IDS[k]).classList.toggle('is-hidden', k !== name);
+    });
+    if (notifOpen) {
+      notifOpen = false;
+      $('notifPanel').classList.add('is-hidden');
+      $('notifBtn').setAttribute('aria-expanded', 'false');
+    }
+    if (name === 'verify') {
+      $('verifyEmailEcho').textContent = state.pendingEmail || 'sara@example.com';
+      if (!resendTimer) startResendCountdown();
+    }
+  }
+  function route() {
+    var map = { '#/profile': 'profile', '#/notifications': 'notifications', '#/login': 'login', '#/register': 'register', '#/reset': 'reset', '#/verify': 'verify' };
+    var name = map[location.hash] || 'dashboard';
+    showView(name);
+    if (map[location.hash]) {
+      window.scrollTo({ top: 0 });
+      runTopProgress(400);
+    }
+  }
+  window.addEventListener('hashchange', route);
+
+  function formError(id, msg) {
+    var e = $(id);
+    e.textContent = msg;
+    e.classList.add('show');
+  }
+  function clearFormError(id) { $(id).classList.remove('show'); }
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim()); }
+
+  /* Password visibility toggles */
+  function syncPassToggleLabels() {
+    document.querySelectorAll('[data-pass-target]').forEach(function (btn) {
+      var input = $(btn.getAttribute('data-pass-target'));
+      var show = input && input.type === 'text';
+      btn.setAttribute('aria-label', show ? t('pass.hide') : t('pass.show'));
+    });
+  }
+  document.querySelectorAll('[data-pass-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var input = $(btn.getAttribute('data-pass-target'));
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      btn.setAttribute('aria-label', show ? t('pass.hide') : t('pass.show'));
+      btn.querySelector('use').setAttribute('href', show ? '#i-eye-off' : '#i-eye');
+      input.focus();
+    });
+  });
+
+  /* Login */
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearFormError('loginError');
+    if (!validEmail($('loginEmail').value)) { formError('loginError', t('auth.errEmail')); $('loginEmail').focus(); return; }
+    if ($('loginPassword').value.length < 6) { formError('loginError', t('auth.errPassword')); $('loginPassword').focus(); return; }
+    location.hash = '#/';
+    showToast(t('login.welcomeToast'));
+  });
+
+  /* Register */
+  $('registerForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearFormError('registerError');
+    if (!$('regName').value.trim() || !$('regEmail').value.trim() || !$('regPhone').value.trim() || !$('regPassword').value || !$('regConfirm').value) {
+      formError('registerError', t('auth.errRequired')); return;
+    }
+    if (!validEmail($('regEmail').value)) { formError('registerError', t('auth.errEmail')); $('regEmail').focus(); return; }
+    if ($('regPassword').value.length < 8) { formError('registerError', t('auth.errPassword')); $('regPassword').focus(); return; }
+    if ($('regPassword').value !== $('regConfirm').value) { formError('registerError', t('auth.errMatch')); $('regConfirm').focus(); return; }
+    if (!$('regTerms').checked) { formError('registerError', t('auth.errTerms')); return; }
+    state.pendingEmail = $('regEmail').value.trim();
+    location.hash = '#/verify';
+  });
+
+  /* Reset password (two steps) */
+  $('resetForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearFormError('resetError');
+    if (!validEmail($('resetEmail').value)) { formError('resetError', t('auth.errEmail')); $('resetEmail').focus(); return; }
+    state.pendingEmail = $('resetEmail').value.trim();
+    $('resetStep2Hint').textContent = t('reset.step2hint', { email: state.pendingEmail });
+    $('resetStep1').classList.add('is-hidden');
+    $('resetStep2').classList.remove('is-hidden');
+    showToast(t('reset.toastSent'));
+    $('resetCode').focus();
+  });
+  $('resetForm2').addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearFormError('resetError2');
+    if ($('resetCode').value.replace(/\D/g, '').length !== 6) { formError('resetError2', t('auth.errCode')); $('resetCode').focus(); return; }
+    if ($('resetNewPass').value.length < 8) { formError('resetError2', t('auth.errPassword')); $('resetNewPass').focus(); return; }
+    if ($('resetNewPass').value !== $('resetConfirmPass').value) { formError('resetError2', t('auth.errMatch')); $('resetConfirmPass').focus(); return; }
+    $('resetStep2').classList.add('is-hidden');
+    $('resetSuccess').classList.remove('is-hidden');
+  });
+
+  /* Verify email: OTP inputs + resend countdown */
+  var otpInputs = Array.prototype.slice.call(document.querySelectorAll('.otp-input'));
+  function otpCode() { return otpInputs.map(function (i) { return i.value; }).join(''); }
+  function syncVerifyBtn() { $('verifyBtn').disabled = otpCode().length !== 6; }
+  otpInputs.forEach(function (input, idx) {
+    input.addEventListener('input', function () {
+      input.value = input.value.replace(/\D/g, '').slice(-1);
+      if (input.value && idx < otpInputs.length - 1) otpInputs[idx + 1].focus();
+      syncVerifyBtn();
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Backspace' && !input.value && idx > 0) otpInputs[idx - 1].focus();
+    });
+    input.addEventListener('paste', function (e) {
+      var text = ((e.clipboardData || window.clipboardData).getData('text') || '').replace(/\D/g, '').slice(0, 6);
+      if (text.length < 2) return;
+      e.preventDefault();
+      text.split('').forEach(function (ch, j) { if (otpInputs[j]) otpInputs[j].value = ch; });
+      otpInputs[Math.min(text.length, 5)].focus();
+      syncVerifyBtn();
+    });
+  });
+  function startResendCountdown() {
+    clearInterval(resendTimer);
+    var btn = $('resendBtn');
+    var secs = 30;
+    btn.disabled = true;
+    function tick() {
+      btn.textContent = secs > 0 ? t('verify.resendIn', { s: secs }) : t('verify.resend');
+      if (secs <= 0) { btn.disabled = false; clearInterval(resendTimer); resendTimer = null; }
+    }
+    tick();
+    resendTimer = setInterval(function () { secs--; tick(); }, 1000);
+  }
+  $('resendBtn').addEventListener('click', function () {
+    showToast(t('verify.toastResent'));
+    startResendCountdown();
+  });
+  $('verifyForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearFormError('verifyError');
+    if (otpCode().length !== 6) { formError('verifyError', t('auth.errCode')); return; }
+    clearInterval(resendTimer);
+    resendTimer = null;
+    location.hash = '#/';
+    showToast(t('verify.toastOk'));
+  });
+
+  /* Profile */
+  $('profileForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearFormError('profileError');
+    var name = $('profileName').value.trim();
+    var email = $('profileEmail').value.trim();
+    if (!name) { formError('profileError', t('auth.errRequired')); $('profileName').focus(); return; }
+    if (!validEmail(email)) { formError('profileError', t('auth.errEmail')); $('profileEmail').focus(); return; }
+    $('profileNameDisplay').textContent = name;
+    $('profileEmailDisplay').textContent = email;
+    var parts = name.split(/\s+/);
+    var shortName = parts[0] + (parts.length > 1 ? ' ' + parts[1].charAt(0) + '.' : '');
+    var userNameEl = document.querySelector('.top-user-name');
+    if (userNameEl) userNameEl.textContent = shortName;
+    showToast(t('profile.saved'));
+  });
+  $('securityForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearFormError('securityError');
+    if (!$('securityCurrent').value) { formError('securityError', t('auth.errRequired')); $('securityCurrent').focus(); return; }
+    if ($('securityNew').value.length < 8) { formError('securityError', t('auth.errPassword')); $('securityNew').focus(); return; }
+    if ($('securityNew').value !== $('securityConfirm').value) { formError('securityError', t('auth.errMatch')); $('securityConfirm').focus(); return; }
+    $('securityForm').reset();
+    showToast(t('profile.passwordSaved'));
+  });
+  $('logoutBtn').addEventListener('click', function () {
+    location.hash = '#/login';
+    showToast(t('profile.logoutToast'));
+  });
+  $('prefDarkMode').addEventListener('change', function () {
+    state.mode = this.checked ? 'dark' : 'light';
+    applyMode();
+    savePrefs();
+  });
 
   /* ---------- Snapshot donut (interactive) ---------- */
   var donutSelected = null;
@@ -1899,6 +2632,7 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
   applyMode();
   applyZoom();
   applyLang();
+  route();
   showSkeleton();
   runTopProgress(850);
   setTimeout(function () {

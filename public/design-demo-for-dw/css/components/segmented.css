@@ -1,0 +1,39 @@
+/* ============================================================
+   DW Segmented control & filter pills — css/components/segmented.css
+   ------------------------------------------------------------
+   Exclusive-choice button groups (aria-pressed pattern) and
+   standalone filter pills.
+
+   USAGE
+     <div class="dw-seg" data-dw-segmented role="group" aria-label="Theme">
+       <button type="button" data-value="oasis" aria-pressed="false">Oasis</button>
+       <button type="button" data-value="midnight" aria-pressed="true">Midnight</button>
+     </div>
+     <button class="dw-filter-btn" aria-pressed="true">All</button>
+
+   BEHAVIOR (js/components/segmented.js, auto-init)
+     Clicking a button presses it and unpresses siblings, then the
+     container dispatches a bubbling `dw:change` CustomEvent with
+     { detail: { value } } — listen on the container or document.
+     Filter buttons carry no JS of their own; wire them like segmented.
+
+   DEPENDENCIES: css/tokens.css.
+   ============================================================ */
+.dw-seg{
+  display:inline-flex; background:var(--surface-2); border:1px solid var(--line);
+  border-radius:999px; padding:3px; gap:2px; flex-wrap:wrap;
+}
+.dw-seg button{
+  display:inline-flex; align-items:center; gap:7px; padding:6px 13px; border-radius:999px;
+  font-size:.85rem; font-weight:600; color:var(--muted); white-space:nowrap;
+  transition:background-color .2s,color .2s;
+}
+.dw-seg button:hover{color:var(--ink)}
+.dw-seg button[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+.dw-seg button:disabled{opacity:.4; cursor:not-allowed}
+.dw-filter-btn{
+  padding:7px 16px; border-radius:var(--btn-radius); border:1px solid var(--line);
+  background:var(--surface); font-size:.85rem; font-weight:700; color:var(--muted);
+  transition:background-color .2s,color .2s;
+}
+.dw-filter-btn[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}

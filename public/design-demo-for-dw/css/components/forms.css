@@ -1,0 +1,75 @@
+/* ============================================================
+   DW Form controls — css/components/forms.css
+   ------------------------------------------------------------
+   Labels, text/amount/search/password inputs, selects,
+   textareas, hints and error banners for wallet forms.
+
+   USAGE
+     <div class="dw-field">
+       <label class="dw-field__label" for="email">Email</label>
+       <input class="dw-input" id="email" type="email">
+       <p class="dw-field__hint">We never share it.</p>
+     </div>
+     <div class="dw-field">
+       <label class="dw-field__label" for="amount">Amount</label>
+       <div class="dw-amount-wrap">
+         <input class="dw-input" id="amount" inputmode="decimal">
+         <span class="dw-currency">EGP</span>
+       </div>
+     </div>
+     <div class="dw-search">…icon + .dw-input…</div>
+     <p class="dw-form-error" role="alert">…</p>  (add .show to display)
+
+   PASSWORD TOGGLE (JS: js/components/forms.js)
+     <div class="dw-pass-wrap">
+       <input type="password" data-…>
+       <button class="dw-pass-toggle" data-pass-target="inputId">…</button>
+     </div>
+     The toggle flips type password<->text and swaps the eye icon.
+
+   DEPENDENCIES: css/tokens.css. JS (optional): forms.js —
+   DW.forms.parseAmount() accepts Arabic-Indic digits too.
+   ============================================================ */
+.dw-field{margin-bottom:14px}
+.dw-field__label{display:block; font-size:.85rem; font-weight:700; margin-bottom:6px}
+.dw-field__hint{color:var(--muted); font-size:.8rem; margin-top:6px}
+.dw-input,.dw-select,.dw-textarea{
+  width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:var(--radius-sm);
+  background:var(--surface-2); transition:border-color .2s, box-shadow .2s;
+}
+.dw-input:focus,.dw-select:focus,.dw-textarea:focus{
+  outline:none; border-color:var(--accent-text);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent);
+}
+.dw-input::placeholder{color:var(--muted)}
+.dw-input[aria-invalid="true"]{border-color:var(--danger)}
+.dw-amount-wrap{position:relative}
+.dw-amount-wrap .dw-currency{
+  position:absolute; inset-inline-end:14px; top:50%; transform:translateY(-50%);
+  color:var(--muted); font-weight:700; font-size:.85rem; pointer-events:none;
+}
+.dw-amount-wrap .dw-input{padding-inline-end:64px; font-variant-numeric:tabular-nums}
+.dw-search{position:relative}
+.dw-search .dw-ic{
+  position:absolute; inset-inline-start:13px; top:50%; transform:translateY(-50%);
+  width:18px; height:18px; color:var(--muted); pointer-events:none;
+}
+.dw-search .dw-input{padding-inline-start:40px; border-radius:var(--btn-radius); background:var(--surface)}
+.dw-pass-wrap{position:relative}
+.dw-pass-wrap .dw-input{padding-inline-end:48px}
+.dw-pass-toggle{
+  position:absolute; inset-inline-end:7px; top:50%; transform:translateY(-50%);
+  width:36px; height:36px; display:grid; place-items:center;
+  color:var(--muted); border-radius:8px;
+}
+.dw-pass-toggle .dw-ic{width:18px; height:18px}
+.dw-check-row{display:flex; align-items:center; gap:9px; font-size:.9rem; color:var(--muted); cursor:pointer}
+.dw-check-row input{width:17px; height:17px; accent-color:var(--primary); flex:none}
+.dw-form-error{
+  display:none; margin-bottom:14px; padding:11px 14px; border-radius:var(--radius-sm);
+  background:color-mix(in srgb,var(--danger) 10%,transparent); color:var(--danger);
+  font-weight:600; font-size:.88rem; border:1px solid color-mix(in srgb,var(--danger) 35%,transparent);
+}
+.dw-form-error.show{display:block}
+.dw-form-hint{color:var(--muted); font-size:.8rem; text-align:center; margin-top:10px}
+.is-hidden{display:none !important}

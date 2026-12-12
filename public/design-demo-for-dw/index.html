@@ -1,0 +1,514 @@
+<!doctype html>
+<!--
+  DW DESIGN DEMO — split component library showcase
+  ==================================================
+  Every component lives in its own documented file:
+    css/tokens.css            foundation (themes x modes)
+    css/components/*.css      one file per component group
+    css/demo.css              this page's chrome only
+    js/components/*.js        one behavior file per component
+    js/demo.js                showcase wiring only
+  Each component file starts with a usage documentation comment.
+-->
+<html lang="en" dir="ltr" data-theme="midnight" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DW Design Demo — reusable wallet components, each in its own documented CSS/JS file.">
+<title>Design Demo for DW — Component Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components/buttons.css">
+<link rel="stylesheet" href="css/components/forms.css">
+<link rel="stylesheet" href="css/components/segmented.css">
+<link rel="stylesheet" href="css/components/badges.css">
+<link rel="stylesheet" href="css/components/panels.css">
+<link rel="stylesheet" href="css/components/feedback.css">
+<link rel="stylesheet" href="css/components/wallet-card.css">
+<link rel="stylesheet" href="css/components/quick-actions.css">
+<link rel="stylesheet" href="css/components/charts.css">
+<link rel="stylesheet" href="css/components/donut.css">
+<link rel="stylesheet" href="css/components/transactions.css">
+<link rel="stylesheet" href="css/components/header.css">
+<link rel="stylesheet" href="css/components/notifications.css">
+<link rel="stylesheet" href="css/components/navigation.css">
+<link rel="stylesheet" href="css/components/switches.css">
+<link rel="stylesheet" href="css/components/auth.css">
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to components</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a1 1 0 0 1 1 1v1"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="15" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7"/><path d="M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></symbol>
+    <symbol id="i-receive" viewBox="0 0 24 24"><path d="m7 7 10 10"/><path d="M8 17h9V8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></symbol>
+    <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21Z"/><path d="M9 8h6M9 12h6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 13.6A8.2 8.2 0 1 1 10.4 4 6.6 6.6 0 0 0 20 13.6Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 4.5 12 4.5 21.5 12 21.5 12 18 19.5 12 19.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m4 4 16 16"/><path d="M9.9 5.2A9.5 9.5 0 0 1 12 4.5c6 0 9.5 7.5 9.5 7.5a17.6 17.6 0 0 1-2.7 3.5M6.1 7.2A16.9 16.9 0 0 0 2.5 12S6 19.5 12 19.5c1.2 0 2.3-.3 3.4-.8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 7"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===== Live component: top header (header.css + notifications.css) ===== -->
+<header class="dw-topbar">
+  <div class="dw-topbar-inner">
+    <div class="dw-word">Sahl</div>
+    <div class="dw-search">
+      <svg class="dw-ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input class="dw-input" type="search" id="demoSearch" placeholder="Search transactions" aria-label="Search transactions">
+    </div>
+    <div class="dw-seg" data-dw-segmented id="themeSeg" role="group" aria-label="Theme">
+      <button type="button" data-value="oasis" aria-pressed="false"><span class="dw-swatch dw-swatch-oasis" aria-hidden="true"></span>Oasis</button>
+      <button type="button" data-value="midnight" aria-pressed="true"><span class="dw-swatch dw-swatch-midnight" aria-hidden="true"></span>Midnight</button>
+      <button type="button" data-value="pearl" aria-pressed="false"><span class="dw-swatch dw-swatch-pearl" aria-hidden="true"></span>Pearl</button>
+    </div>
+    <button type="button" class="dw-mode-btn" id="modeBtnDemo" aria-label="Switch to light mode">
+      <svg class="dw-ic" aria-hidden="true"><use href="#i-moon" id="modeIconDemo"/></svg>
+      <span id="modeTextDemo">Dark</span>
+    </button>
+    <span class="dw-notif-wrap">
+      <button type="button" class="dw-icon-btn dw-top-icon-btn dw-notif-btn" data-notif-toggle="demoNotifPanel" aria-haspopup="true" aria-expanded="false" aria-controls="demoNotifPanel" aria-label="Notifications">
+        <svg class="dw-ic" aria-hidden="true"><use href="#i-bell"/></svg>
+        <span class="dw-notif-badge" data-notif-badge>3</span>
+      </button>
+      <section class="dw-notif-panel is-hidden" id="demoNotifPanel" tabindex="-1" aria-labelledby="demoNotifTitle">
+        <div class="dw-notif-head">
+          <h2 id="demoNotifTitle">Notifications</h2>
+          <button type="button" class="dw-notif-markall" data-notif-markall data-toast="All notifications marked as read.">Mark all as read</button>
+        </div>
+        <ul class="dw-notif-list" data-notif-list></ul>
+        <p class="dw-notif-empty is-hidden" data-notif-empty>You are all caught up.</p>
+        <a class="dw-notif-viewall" href="#notifications">View all notifications</a>
+      </section>
+    </span>
+    <div class="dw-top-user">
+      <span class="dw-avatar dw-top-avatar" aria-hidden="true">SM</span>
+      <span class="dw-top-user-name">Sara M.</span>
+      <svg class="dw-ic dw-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+    </div>
+  </div>
+</header>
+
+<main class="demo-main" id="main" tabindex="-1">
+  <div class="demo-hero">
+    <h1>DW design system, split into reusable components.</h1>
+    <p>Every component of the current wallet design in its own documented file — CSS in <code>css/components/</code>, behavior in <code>js/components/</code>. Switch themes above; everything restyles from tokens. Open any file to see its usage documentation.</p>
+    <div class="demo-hero-meta">
+      <span class="dw-badge dw-badge--success"><span class="dw-dot"></span>Midnight dark — default</span>
+      <span class="dw-badge">16 CSS + 9 JS component files</span>
+      <span class="dw-badge">Flat colors · no gradients</span>
+      <span class="dw-badge">RTL-ready</span>
+    </div>
+  </div>
+
+  <nav class="demo-toc" aria-label="Components">
+    <a href="#buttons">Buttons</a><a href="#forms">Forms</a><a href="#segmented">Segmented</a>
+    <a href="#badges">Badges</a><a href="#panels">Panels</a><a href="#feedback">Feedback</a>
+    <a href="#walletcard">Wallet card</a><a href="#quickactions">Quick actions</a>
+    <a href="#chart">Bar chart</a><a href="#donut">Donut</a><a href="#transactions">Transactions</a>
+    <a href="#navigation">Navigation</a><a href="#notifications">Notifications</a>
+    <a href="#switches">Switches</a><a href="#auth">Auth pieces</a><a href="#tokens">Tokens</a>
+  </nav>
+
+  <section class="demo-section" id="buttons">
+    <div class="demo-section-head"><span class="dw-num">01 · css/components/buttons.css</span><h2>Buttons</h2><p>Primary, small, ghost, block, disabled, and processing states (spinner swap), plus icon buttons and the mode toggle.</p></div>
+    <div class="demo-stage"><div class="demo-row">
+      <button type="button" class="dw-button"><svg class="dw-ic" aria-hidden="true"><use href="#i-send"/></svg>Send now</button>
+      <button type="button" class="dw-button dw-button--sm">Details</button>
+      <button type="button" class="dw-button dw-button--ghost">Cancel</button>
+      <button type="button" class="dw-button" disabled>Unavailable</button>
+      <button type="button" class="dw-button is-processing" disabled><span class="dw-spinner" aria-hidden="true"></span>Processing…</button>
+      <button type="button" class="dw-icon-btn" aria-label="Notifications"><svg class="dw-ic" aria-hidden="true"><use href="#i-bell"/></svg></button>
+    </div></div>
+  </section>
+
+  <section class="demo-section" id="forms">
+    <div class="demo-section-head"><span class="dw-num">02 · css/components/forms.css + js/components/forms.js</span><h2>Form controls</h2><p>Text, amount with currency, select, search, password visibility toggle, checkbox rows, hints and errors. Try the eye toggle and typing a valid amount.</p></div>
+    <div class="demo-stage"><div class="demo-grid-2">
+      <div>
+        <div class="dw-field">
+          <label class="dw-field__label" for="demoName">Full name</label>
+          <input class="dw-input" id="demoName" placeholder="Sara Mahmoud">
+          <p class="dw-field__hint">As it appears on your card.</p>
+        </div>
+        <div class="dw-field">
+          <label class="dw-field__label" for="demoAmount">Amount</label>
+          <div class="dw-amount-wrap">
+            <input class="dw-input" id="demoAmount" inputmode="decimal" placeholder="0.00">
+            <span class="dw-currency">EGP</span>
+          </div>
+        </div>
+        <p class="dw-form-error show" role="alert">Enter an amount greater than zero.</p>
+      </div>
+      <div>
+        <div class="dw-field">
+          <label class="dw-field__label" for="demoPass">Password</label>
+          <div class="dw-pass-wrap">
+            <input class="dw-input" type="password" id="demoPass" autocomplete="current-password">
+            <button type="button" class="dw-pass-toggle" data-pass-target="demoPass" aria-label="Show password" aria-pressed="false"><svg class="dw-ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+          </div>
+        </div>
+        <div class="dw-field">
+          <label class="dw-field__label" for="demoSelect">Recipient</label>
+          <select class="dw-select" id="demoSelect">
+            <option>Ahmed Samy</option><option>Mona Adel</option><option>Mom</option><option>City Mart</option>
+          </select>
+        </div>
+        <label class="dw-check-row"><input type="checkbox" checked><span>Remember me</span></label>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="demo-section" id="segmented">
+    <div class="demo-section-head"><span class="dw-num">03 · css/components/segmented.css + js/components/segmented.js</span><h2>Segmented &amp; filters</h2><p>Exclusive aria-pressed groups dispatching <code>dw:change</code>. The theme switcher in the header uses this component too.</p></div>
+    <div class="demo-stage"><div class="demo-row">
+      <div class="dw-seg" data-dw-segmented role="group" aria-label="Range">
+        <button type="button" data-value="week" aria-pressed="true">Week</button>
+        <button type="button" data-value="month" aria-pressed="false">Month</button>
+        <button type="button" data-value="year" aria-pressed="false">Year</button>
+      </div>
+      <button type="button" class="dw-filter-btn" aria-pressed="true">All</button>
+      <button type="button" class="dw-filter-btn" aria-pressed="false">Cards</button>
+    </div></div>
+  </section>
+
+  <section class="demo-section" id="badges">
+    <div class="demo-section-head"><span class="dw-num">04 · css/components/badges.css</span><h2>Badges, pills &amp; avatar</h2><p>Status badges, accent pills, theme swatches, avatar/user-chip, and the brand lockup.</p></div>
+    <div class="demo-stage"><div class="demo-row">
+      <span class="dw-badge dw-badge--success"><span class="dw-dot"></span>Completed</span>
+      <span class="dw-badge dw-badge--danger">Failed</span>
+      <span class="dw-badge">Default</span>
+      <span class="dw-pill">68%</span>
+      <span class="dw-pill dw-pill--success">In</span>
+      <div class="dw-user-chip"><span class="dw-avatar">SM</span><span><strong>Sara Mahmoud</strong><small>Personal account</small></span></div>
+      <div class="dw-brand"><span class="dw-brand-mark"><svg class="dw-ic" aria-hidden="true"><use href="#i-wallet"/></svg></span><span><strong>Sahl</strong><small>Digital wallet</small></span></div>
+    </div></div>
+  </section>
+
+  <section class="demo-section" id="panels">
+    <div class="demo-section-head"><span class="dw-num">05 · css/components/panels.css</span><h2>Panels, stats &amp; summary rows</h2><p>The content card with header/hint row, stat tiles, and Thndr-style label/value rows. The goal bar animates when scrolled into view.</p></div>
+    <div class="demo-stage"><div class="demo-grid-2">
+      <section class="dw-panel">
+        <div class="dw-panel-head"><h2>Overview</h2><span class="dw-hint">This month</span></div>
+        <div class="dw-stats">
+          <div class="dw-stat"><small>Money in · this month</small><strong class="dw-in">EGP 15,700</strong></div>
+          <div class="dw-stat"><small>Money out · this month</small><strong class="dw-out">EGP 2,894</strong></div>
+        </div>
+      </section>
+      <section class="dw-panel">
+        <div class="dw-panel-head"><h2>Holiday fund</h2><span class="dw-pill" id="demoGoalPct">68%</span></div>
+        <div class="dw-goal-meta"><span><strong>EGP 13,600</strong> saved</span><span>EGP 6,400 to go</span></div>
+        <div class="dw-progress dw-progress--goal" id="demoGoalBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Holiday fund progress" data-dw-progress="68"><span class="dw-progress__bar"></span></div>
+        <div class="demo-row demo-row--end" style="margin-top:14px">
+          <button type="button" class="dw-button dw-button--sm dw-button--ghost" id="btnProgressDemo">Replay progress</button>
+        </div>
+      </section>
+    </div></div>
+  </section>
+
+  <section class="demo-section" id="feedback">
+    <div class="demo-section-head"><span class="dw-num">06 · css/components/feedback.css + js/components/{toast,progress,skeleton}.js</span><h2>Feedback</h2><p>Spinners, the page-top progress bar, inline progress, pulsing skeleton blocks, and toasts.</p></div>
+    <div class="demo-stage"><div class="demo-stack">
+      <div class="demo-row">
+        <span class="dw-spinner" aria-hidden="true"></span>
+        <span class="dw-spinner dw-spinner--lg" aria-hidden="true"></span>
+        <button type="button" class="dw-button dw-button--sm" id="btnTopProgressDemo">Run top progress</button>
+        <button type="button" class="dw-button dw-button--sm dw-button--ghost" id="btnToastDemo">Show toast</button>
+        <button type="button" class="dw-button dw-button--sm dw-button--ghost" id="btnSkeletonDemo">Replay skeleton</button>
+      </div>
+      <div class="dw-skeleton-stage" id="skeletonStage">
+        <div class="dw-skeleton-wrap" aria-hidden="true">
+          <div class="dw-sk-status"><span class="dw-spinner dw-spinner--lg"></span><span>Loading…</span></div>
+          <div class="dw-sk dw-sk--card">
+            <div class="dw-sk-line dw-sk" style="width:38%"></div>
+            <div class="dw-sk-line dw-sk" style="width:56%;height:30px"></div>
+            <div class="dw-sk-line dw-sk" style="width:72%"></div>
+          </div>
+        </div>
+        <div class="dw-skeleton-content">
+          <section class="dw-panel">
+            <div class="dw-panel-head"><h2>Wallet preview</h2><span class="dw-hint">Real content</span></div>
+            <p>Skeleton blocks pulse over this panel while it loads, then the content fades back in.</p>
+          </section>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="demo-section" id="walletcard">
+    <div class="demo-section-head"><span class="dw-num">07 · css/components/wallet-card.css + js/components/selectable.js</span><h2>Wallet card &amp; selectable cards</h2><p>The flat credit-card surface plus selectable mini-cards. Choosing a card updates the preview.</p></div>
+    <div class="demo-stage"><div class="demo-grid-2">
+      <section class="dw-wallet-card" aria-label="Wallet card preview">
+        <div class="dw-wc-top">
+          <span class="dw-wc-brand"><svg class="dw-ic" aria-hidden="true"><use href="#i-wallet"/></svg>Sahl&nbsp;Pay</span>
+          <span class="dw-wc-type" id="demoCardType">Mastercard</span>
+        </div>
+        <div class="dw-wc-chip" aria-hidden="true">
+          <svg viewBox="0 0 46 34" width="46" height="34"><rect x="1.5" y="1.5" width="43" height="31" rx="7" fill="none" stroke="currentColor" stroke-width="2" opacity=".85"/><path d="M1.5 12h13M1.5 22h13M31.5 12h13M31.5 22h13M14.5 12v10M31.5 12v10" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".85"/></svg>
+          <svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 7a5 5 0 0 1 0 10M12 4.5a9 9 0 0 1 0 15M16 2a13 13 0 0 1 0 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".85"/></svg>
+        </div>
+        <div>
+          <span class="dw-wc-balance-label">Total balance</span>
+          <div class="dw-wc-balance">EGP 24,850.75</div>
+        </div>
+        <div class="dw-wc-bottom">
+          <div><small>Card holder</small><span dir="ltr" style="text-transform:uppercase">Sara Mahmoud</span></div>
+          <div><small>Account</small><span class="dw-wc-number" dir="ltr" id="demoCardNumber">•••• •••• •••• 4021</span></div>
+        </div>
+      </section>
+      <div id="miniCardGroup" data-dw-selectable-group>
+        <button type="button" class="dw-mini-card" data-card="4021" data-value="4021" aria-pressed="true">
+          <span class="dw-mini-card-visual" aria-hidden="true"><svg class="dw-ic"><use href="#i-card"/></svg></span>
+          <span><strong>Main card</strong><small dir="ltr">•••• 4021 · Mastercard</small></span>
+          <span class="dw-sel-tag">Selected</span>
+        </button>
+        <button type="button" class="dw-mini-card dw-mini-card--alt" data-card="8890" data-value="8890" aria-pressed="false">
+          <span class="dw-mini-card-visual" aria-hidden="true"><svg class="dw-ic"><use href="#i-card"/></svg></span>
+          <span><strong>Travel card</strong><small dir="ltr">•••• 8890 · Visa</small></span>
+          <span class="dw-sel-tag">Selected</span>
+        </button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="demo-section" id="quickactions">
+    <div class="demo-section-head"><span class="dw-num">08 · css/components/quick-actions.css + js/components/selectable.js</span><h2>Quick actions</h2><p>Exclusive action tiles — click around; the active tile inverts to the primary color.</p></div>
+    <div class="demo-stage">
+      <div class="dw-quick-actions" data-dw-selectable-group>
+        <button type="button" class="dw-quick-action active" aria-pressed="true"><svg class="dw-ic" aria-hidden="true"><use href="#i-send"/></svg><span>Send</span></button>
+        <button type="button" class="dw-quick-action" aria-pressed="false"><svg class="dw-ic" aria-hidden="true"><use href="#i-receive"/></svg><span>Receive</span></button>
+        <button type="button" class="dw-quick-action" aria-pressed="false"><svg class="dw-ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Top up</span></button>
+        <button type="button" class="dw-quick-action" aria-pressed="false"><svg class="dw-ic" aria-hidden="true"><use href="#i-bill"/></svg><span>Pay bill</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section" id="chart">
+    <div class="demo-section-head"><span class="dw-num">09 · css/components/charts.css + js/components/chart.js</span><h2>Bar chart</h2><p>Generated from <code>data-values</code>. Hover/focus previews a day with a cursor tooltip, click pins it (click again to reset), arrow keys move between bars.</p></div>
+    <div class="demo-stage">
+      <section class="dw-panel">
+        <div class="dw-panel-head">
+          <div>
+            <h2>Spending this week</h2>
+            <p class="dw-hint" style="margin:2px 0 0">Last 7 days — select a bar for its total</p>
+          </div>
+          <div class="dw-chart-total">
+            <small id="chartTotalLabel">7-day total</small>
+            <strong id="chartTotal" aria-live="polite">—</strong>
+          </div>
+        </div>
+        <div class="dw-chart" data-dw-chart data-values="420,260,680,390,910,540,730" data-total="#chartTotal" data-total-label="#chartTotalLabel" data-total-text="7-day total" data-currency="EGP" data-locale="en-US" data-of-week-text="{pct} of week total" role="group" aria-label="Spending by day"></div>
+        <div class="dw-chart-legend">
+          <span><i style="background:var(--bar)"></i>Day</span>
+          <span><i style="background:var(--accent)"></i>Selected</span>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="demo-section" id="donut">
+    <div class="demo-section-head"><span class="dw-num">10 · css/components/donut.css + js/components/donut.js</span><h2>Snapshot donut</h2><p>Hover or tap a slice or legend entry to preview it in the center; click to pin. The demo button below proves values update live via <code>DW.donut.set()</code>.</p></div>
+    <div class="demo-stage">
+      <section class="dw-panel">
+        <div class="dw-panel-head"><h2>Snapshot</h2></div>
+        <div class="dw-donut-wrap" id="demoDonut" data-dw-donut data-wallet-value="24850.75" data-fund-value="13600" data-currency="EGP" data-locale="en-US" data-total-label="Total assets">
+          <div class="dw-donut" role="img" aria-label="Wallet balance and holiday fund">
+            <svg viewBox="0 0 140 140" width="176" height="176">
+              <circle cx="70" cy="70" r="54" fill="none" stroke="var(--surface-2)" stroke-width="16"/>
+              <circle class="dw-donut-seg dw-donut-seg--wallet" cx="70" cy="70" r="54" fill="none" stroke-width="16" stroke-dasharray="339.3 0" transform="rotate(-90 70 70)" tabindex="0" role="button" data-slice="wallet" aria-pressed="false" aria-label="Wallet balance"><title></title></circle>
+              <circle class="dw-donut-seg dw-donut-seg--fund" cx="70" cy="70" r="54" fill="none" stroke-width="16" stroke-dasharray="0 339.3" transform="rotate(-90 70 70)" tabindex="0" role="button" data-slice="fund" aria-pressed="false" aria-label="Holiday fund"><title></title></circle>
+            </svg>
+            <div class="dw-donut-center">
+              <small class="dw-donut-center-label">Total assets</small>
+              <strong class="dw-donut-center-amount">—</strong>
+            </div>
+          </div>
+          <div class="dw-donut-legend">
+            <button type="button" class="dw-legend-item" data-slice="wallet" data-label="Wallet balance" aria-pressed="false">
+              <span class="dw-lab"><span class="dw-dot dw-dot--wallet"></span><span>Wallet balance</span></span>
+              <strong id="demoWalletAmt">EGP 24,850.75</strong>
+            </button>
+            <button type="button" class="dw-legend-item" data-slice="fund" data-label="Holiday fund" aria-pressed="false">
+              <span class="dw-lab"><span class="dw-dot dw-dot--fund"></span><span>Holiday fund</span></span>
+              <strong>EGP 13,600</strong>
+            </button>
+          </div>
+        </div>
+        <div class="demo-row demo-row--end" style="margin-top:14px">
+          <button type="button" class="dw-button dw-button--sm dw-button--ghost" id="btnDonutAdd">Add EGP 500 to wallet</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="demo-section" id="transactions">
+    <div class="demo-section-head"><span class="dw-num">11 · css/components/transactions.css</span><h2>Transaction list</h2><p>Search in the header or use the filters — both are wired to these rows in the demo.</p></div>
+    <div class="demo-stage">
+      <section class="dw-panel">
+        <div class="dw-panel-head"><h2>Recent activity</h2><span class="dw-hint">4 transactions</span></div>
+        <div class="dw-seg" data-dw-segmented id="txFilterSeg" role="group" aria-label="Filter transactions" style="margin-bottom:10px">
+          <button type="button" data-value="all" aria-pressed="true">All</button>
+          <button type="button" data-value="in" aria-pressed="false">Money in</button>
+          <button type="button" data-value="out" aria-pressed="false">Money out</button>
+        </div>
+        <div class="dw-tx-head" aria-hidden="true"><span></span><span>Transaction</span><span class="dw-right">Amount</span></div>
+        <ul class="dw-tx-list" id="demoTxList">
+          <li class="dw-tx" data-type="in">
+            <span class="dw-tx-ic dw-tx-ic--in" aria-hidden="true"><svg class="dw-ic"><use href="#i-receive"/></svg></span>
+            <span class="dw-tx-main"><span class="dw-tx-title">Salary</span><br><span class="dw-tx-sub">Bank transfer</span></span>
+            <span class="dw-tx-amount dw-tx-amount--in">+EGP 12,500</span>
+          </li>
+          <li class="dw-tx" data-type="out">
+            <span class="dw-tx-ic dw-tx-ic--out" aria-hidden="true"><svg class="dw-ic"><use href="#i-send"/></svg></span>
+            <span class="dw-tx-main"><span class="dw-tx-title">Groceries</span><br><span class="dw-tx-sub">Card ···· 4021</span></span>
+            <span class="dw-tx-amount">−EGP 842</span>
+          </li>
+          <li class="dw-tx" data-type="in">
+            <span class="dw-tx-ic dw-tx-ic--in" aria-hidden="true"><svg class="dw-ic"><use href="#i-receive"/></svg></span>
+            <span class="dw-tx-main"><span class="dw-tx-title">Freelance payment</span><br><span class="dw-tx-sub">Bank transfer</span></span>
+            <span class="dw-tx-amount dw-tx-amount--in">+EGP 3,200</span>
+          </li>
+          <li class="dw-tx" data-type="out">
+            <span class="dw-tx-ic dw-tx-ic--out" aria-hidden="true"><svg class="dw-ic"><use href="#i-send"/></svg></span>
+            <span class="dw-tx-main"><span class="dw-tx-title">Coffee</span><br><span class="dw-tx-sub">Card ···· 8890</span></span>
+            <span class="dw-tx-amount">−EGP 65</span>
+          </li>
+        </ul>
+        <p class="dw-tx-empty is-hidden" id="demoTxEmpty">No transactions match your search.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="demo-section" id="navigation">
+    <div class="demo-section-head"><span class="dw-num">12 · css/components/header.css + navigation.css</span><h2>Header &amp; navigation</h2><p>The page header above is this component live (wordmark, search, bell, mode, user). Below: sidebar links and the mobile bottom bar.</p></div>
+    <div class="demo-stage"><div class="demo-grid-2">
+      <section class="dw-panel">
+        <nav class="dw-side-nav" aria-label="Primary">
+          <a class="dw-nav-link active" href="#navigation"><svg class="dw-ic" aria-hidden="true"><use href="#i-home"/></svg>Overview</a>
+          <a class="dw-nav-link" href="#navigation"><svg class="dw-ic" aria-hidden="true"><use href="#i-activity"/></svg>Activity</a>
+          <a class="dw-nav-link" href="#navigation"><svg class="dw-ic" aria-hidden="true"><use href="#i-card"/></svg>My cards</a>
+          <a class="dw-nav-link" href="#navigation"><svg class="dw-ic" aria-hidden="true"><use href="#i-send"/></svg>Send money</a>
+          <a class="dw-nav-link" href="#navigation"><svg class="dw-ic" aria-hidden="true"><use href="#i-settings"/></svg>Settings</a>
+        </nav>
+      </section>
+      <nav class="dw-bottom-nav demo-bottomnav-frame" aria-label="Primary mobile" style="width:100%">
+        <ul>
+          <li><a class="active" href="#navigation"><svg class="dw-ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a></li>
+          <li><a href="#navigation"><svg class="dw-ic" aria-hidden="true"><use href="#i-activity"/></svg><span>Activity</span></a></li>
+          <li><a href="#navigation"><svg class="dw-ic" aria-hidden="true"><use href="#i-send"/></svg><span>Send</span></a></li>
+          <li><a href="#navigation"><svg class="dw-ic" aria-hidden="true"><use href="#i-card"/></svg><span>Cards</span></a></li>
+        </ul>
+      </nav>
+    </div></div>
+  </section>
+
+  <section class="demo-section" id="notifications">
+    <div class="demo-section-head"><span class="dw-num">13 · css/components/notifications.css + js/components/notifications.js</span><h2>Notifications</h2><p>The bell in the header opens the anchored dropdown; this full-page list renders the same live data. Mark items read in either place and both sync, badge included.</p></div>
+    <div class="demo-stage">
+      <section class="dw-panel">
+        <div class="dw-panel-head">
+          <h2>All notifications</h2>
+          <button type="button" class="dw-notif-markall" data-notif-markall data-toast="All notifications marked as read.">Mark all as read</button>
+        </div>
+        <ul class="dw-notif-list" data-notif-list></ul>
+        <p class="dw-notif-empty is-hidden" data-notif-empty>You are all caught up.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="demo-section" id="switches">
+    <div class="demo-section-head"><span class="dw-num">14 · css/components/switches.css</span><h2>Switches &amp; preferences</h2><p>Preference rows from the profile page. The dark-mode switch actually drives this demo's theme mode.</p></div>
+    <div class="demo-stage"><div class="demo-form-frame">
+      <section class="dw-panel">
+        <div class="dw-panel-head"><h2>Preferences</h2></div>
+        <div class="dw-pref-row">
+          <div class="dw-pref-text"><strong>Email notifications</strong><small>Get transaction alerts by email.</small></div>
+          <label class="dw-switch"><input type="checkbox" checked><span class="dw-track"></span></label>
+        </div>
+        <div class="dw-pref-row">
+          <div class="dw-pref-text"><strong>SMS alerts</strong><small>Get a text for large payments.</small></div>
+          <label class="dw-switch"><input type="checkbox"><span class="dw-track"></span></label>
+        </div>
+        <div class="dw-pref-row">
+          <div class="dw-pref-text"><strong>Dark mode</strong><small>Use the dark theme everywhere.</small></div>
+          <label class="dw-switch"><input type="checkbox" id="demoDarkPref" checked><span class="dw-track"></span></label>
+        </div>
+      </section>
+    </div></div>
+  </section>
+
+  <section class="demo-section" id="auth">
+    <div class="demo-section-head"><span class="dw-num">15 · css/components/auth.css + js/components/forms.js</span><h2>Auth pieces</h2><p>Mini sign-in form (validation + password toggle) and the OTP code inputs used by verify/reset screens.</p></div>
+    <div class="demo-stage"><div class="demo-grid-2">
+      <section class="dw-panel">
+        <div class="dw-panel-head"><h2>Sign in</h2></div>
+        <p class="dw-form-error" id="demoLoginError" role="alert"></p>
+        <form id="demoLoginForm" novalidate>
+          <div class="dw-field">
+            <label class="dw-field__label" for="demoLoginEmail">Email</label>
+            <input class="dw-input" type="email" id="demoLoginEmail" autocomplete="email" placeholder="sara@example.com">
+          </div>
+          <div class="dw-field">
+            <label class="dw-field__label" for="demoLoginPassword">Password</label>
+            <div class="dw-pass-wrap">
+              <input class="dw-input" type="password" id="demoLoginPassword" autocomplete="current-password">
+              <button type="button" class="dw-pass-toggle" data-pass-target="demoLoginPassword" aria-label="Show password" aria-pressed="false"><svg class="dw-ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+            </div>
+          </div>
+          <button type="submit" class="dw-button dw-button--block"><span>Sign in</span></button>
+        </form>
+      </section>
+      <section class="dw-panel">
+        <div class="dw-panel-head"><h2>Verify email</h2></div>
+        <p class="dw-notif-body" style="color:var(--muted)">Enter the 6-digit code — try typing or pasting 6 digits.</p>
+        <div class="dw-otp-row" id="demoOtpRow" role="group" aria-label="Verification code">
+          <input class="dw-otp-input" inputmode="numeric" maxlength="1" aria-label="Digit 1">
+          <input class="dw-otp-input" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+          <input class="dw-otp-input" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          <input class="dw-otp-input" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+          <input class="dw-otp-input" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+          <input class="dw-otp-input" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+        </div>
+        <p class="dw-form-hint" id="otpOutput">Enter the 6-digit code</p>
+        <button type="button" class="dw-button dw-button--block" id="demoOtpBtn" disabled><span>Verify email</span></button>
+      </section>
+    </div></div>
+  </section>
+
+  <section class="demo-section" id="tokens">
+    <div class="demo-section-head"><span class="dw-num">16 · css/tokens.css</span><h2>Design tokens</h2><p>Live values for the current theme + mode. Switch theme or mode in the header and every swatch — and every component on this page — follows.</p></div>
+    <div class="demo-stage"><div class="demo-swatches" id="tokenSwatches"></div></div>
+  </section>
+
+  <footer class="demo-footer">
+    DW Design Demo · Tokens in <code>css/tokens.css</code> · Components in <code>css/components/</code> · Behavior in <code>js/components/</code> · Showcase wiring in <code>js/demo.js</code>
+  </footer>
+</main>
+
+<script src="js/components/toast.js"></script>
+<script src="js/components/progress.js"></script>
+<script src="js/components/skeleton.js"></script>
+<script src="js/components/segmented.js"></script>
+<script src="js/components/selectable.js"></script>
+<script src="js/components/forms.js"></script>
+<script src="js/components/chart.js"></script>
+<script src="js/components/donut.js"></script>
+<script src="js/components/notifications.js"></script>
+<script src="js/demo.js"></script>
+</body>
+</html>

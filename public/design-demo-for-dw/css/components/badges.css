@@ -1,0 +1,63 @@
+/* ============================================================
+   DW Badges, pills, avatar & brand — css/components/badges.css
+   ------------------------------------------------------------
+   Status badges, accent pills (percentages, counters), the
+   avatar + user-chip lockup, theme swatches, and the brand
+   wordmark lockup used in headers/sidebars.
+
+   USAGE
+     <span class="dw-badge dw-badge--success"><span class="dw-dot"></span>Completed</span>
+     <span class="dw-badge dw-badge--danger">Failed</span>
+     <span class="dw-pill">68%</span>
+     <div class="dw-user-chip">
+       <span class="dw-avatar">SM</span>
+       <span><strong>Sara Mahmoud</strong><small>Personal account</small></span>
+     </div>
+     <div class="dw-brand">
+       <span class="dw-brand-mark">…wallet svg…</span>
+       <span><strong>Sahl</strong><small>Digital wallet</small></span>
+     </div>
+     <span class="dw-swatch dw-swatch-midnight"></span>  (theme picker dot)
+
+   VARIANTS: .dw-badge--success / --danger, .dw-pill--success / --danger,
+             .dw-swatch-oasis / -midnight / -pearl
+   DEPENDENCIES: css/tokens.css — JavaScript: none required.
+   ============================================================ */
+.dw-pill{
+  font-size:.78rem; font-weight:800; color:var(--accent-text);
+  border:1px solid var(--accent-text); padding:3px 12px; border-radius:999px;
+  font-variant-numeric:tabular-nums; white-space:nowrap; display:inline-flex; align-items:center; gap:6px;
+}
+.dw-pill--success{color:var(--success); border-color:var(--success)}
+.dw-pill--danger{color:var(--danger); border-color:var(--danger)}
+.dw-badge{
+  display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:999px;
+  font-size:.75rem; font-weight:700; background:var(--surface-2); color:var(--muted);
+  border:1px solid var(--line);
+}
+.dw-badge--success{background:color-mix(in srgb,var(--success) 12%,transparent); color:var(--success); border-color:transparent}
+.dw-badge--danger{background:color-mix(in srgb,var(--danger) 12%,transparent); color:var(--danger); border-color:transparent}
+.dw-badge .dw-dot{width:7px; height:7px; border-radius:50%; background:currentColor; flex:none}
+.dw-swatch{width:18px; height:18px; border-radius:50%; flex:none; border:2px solid rgb(255 255 255 / .55)}
+.dw-swatch-oasis{background:#177A66}
+.dw-swatch-midnight{background:#C8F169}
+.dw-swatch-pearl{background:#6D3FC4}
+
+.dw-avatar{
+  width:40px; height:40px; border-radius:50%; flex:none; display:grid; place-items:center;
+  background:var(--primary); color:var(--primary-ink); font-weight:800; font-size:.85rem;
+}
+.dw-user-chip{display:flex; align-items:center; gap:11px; padding:12px; border-radius:var(--radius-sm); background:var(--surface-2)}
+.dw-user-chip strong{display:block; font-size:.88rem; line-height:1.3}
+.dw-user-chip small{color:var(--muted); font-size:.75rem}
+
+.dw-brand{display:flex; align-items:center; gap:11px}
+.dw-brand-mark{
+  width:42px; height:42px; border-radius:calc(var(--radius-sm) + 2px); flex:none;
+  background:var(--wallet-1); color:var(--wallet-accent);
+  display:grid; place-items:center; box-shadow:var(--shadow-sm);
+}
+.dw-brand-mark .dw-ic{width:22px; height:22px}
+[data-theme="midnight"] .dw-brand-mark{background:var(--accent); color:var(--accent-ink)}
+.dw-brand strong{display:block; font-size:1.05rem; line-height:1.15}
+.dw-brand small{color:var(--muted); font-size:.75rem}

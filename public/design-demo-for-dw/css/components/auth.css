@@ -1,0 +1,72 @@
+/* ============================================================
+   DW Auth & profile page pieces — css/components/auth.css
+   ------------------------------------------------------------
+   Page scaffolding for profile/notifications/auth screens:
+   page head with back link, profile hero, centered auth card
+   helpers, OTP code inputs, and the success state. Compose
+   with panels.css + forms.css + buttons.css for full pages.
+
+   USAGE
+     <main class="dw-page-wrap"> …profile… </main>
+     <main class="dw-auth-wrap"> …login/register/… </main>
+
+     <div class="dw-page-head">
+       <a class="dw-back-link" href="#/">… Back to dashboard</a>
+     </div>
+     <div class="dw-profile-hero">
+       <span class="dw-avatar dw-avatar--lg">SM</span>
+       <div><h1 class="dw-page-title">Sara Mahmoud</h1>…</div>
+     </div>
+     <div class="dw-otp-row" role="group" aria-label="Verification code">
+       <input class="dw-otp-input" inputmode="numeric" maxlength="1">
+       ×6
+     </div>
+
+   BEHAVIOR (js/components/forms.js, auto-init)
+     .dw-otp-row: auto-advance, backspace-to-previous, paste
+     fills all boxes; dispatches dw:change { code } when complete.
+   DEPENDENCIES: css/tokens.css, panels.css, forms.css, badges.css.
+   ============================================================ */
+.dw-page-wrap{max-width:880px; margin:0 auto}
+.dw-page-title{font-size:clamp(1.5rem,3vw,1.9rem); font-weight:700}
+.dw-page-sub{color:var(--muted); margin-top:4px}
+.dw-page-head{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:20px}
+.dw-page-head .dw-spacer{flex:1}
+.dw-back-link{
+  display:inline-flex; align-items:center; gap:8px;
+  color:var(--accent-text); font-weight:700; text-decoration:none; font-size:.92rem;
+}
+.dw-back-link .dw-ic{width:18px; height:18px}
+.dw-profile-hero{display:flex; align-items:center; gap:18px; flex-wrap:wrap}
+.dw-avatar--lg{width:76px; height:76px; font-size:1.35rem}
+.dw-auth-wrap{max-width:460px; margin:30px auto 10px}
+.dw-auth-head{text-align:center; margin-bottom:22px}
+.dw-auth-alt{text-align:center; margin-top:16px; color:var(--muted); font-size:.9rem}
+.dw-auth-alt a{color:var(--accent-text); font-weight:700; text-decoration:none}
+.dw-auth-alt a:hover{text-decoration:underline}
+.dw-auth-between{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap}
+.dw-otp-row{display:flex; gap:10px; justify-content:center; margin:20px 0 6px}
+.dw-otp-input{
+  width:52px; height:60px; text-align:center;
+  font-size:1.3rem; font-weight:800; font-variant-numeric:tabular-nums;
+  border:1px solid var(--line); border-radius:14px; background:var(--surface-2);
+  transition:border-color .2s, box-shadow .2s;
+}
+.dw-otp-input:focus{outline:none; border-color:var(--accent-text); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+@media (max-width:480px){ .dw-otp-input{width:44px; height:52px} }
+.dw-linklike{color:var(--accent-text); font-weight:700; padding:2px 4px}
+.dw-linklike:disabled{color:var(--muted); cursor:wait; font-weight:600}
+.dw-success-icon{
+  width:64px; height:64px; border-radius:50%; margin:0 auto 14px;
+  background:color-mix(in srgb,var(--success) 14%,transparent); color:var(--success);
+  display:grid; place-items:center;
+}
+.dw-success-icon .dw-ic{width:30px; height:30px}
+.dw-center{text-align:center}
+.dw-btn-danger{
+  width:100%; padding:13px 20px; border-radius:var(--btn-radius);
+  border:1px solid var(--danger); color:var(--danger); background:transparent;
+  font-weight:800; transition:background-color .2s;
+}
+.dw-btn-danger:hover{background:color-mix(in srgb,var(--danger) 10%,transparent)}
+a.dw-button{text-decoration:none}

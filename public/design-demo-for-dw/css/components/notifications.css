@@ -1,0 +1,87 @@
+/* ============================================================
+   DW Notifications — css/components/notifications.css
+   ------------------------------------------------------------
+   Bell badge, the dropdown panel anchored to the bell, and
+   list items (also reused by the full notifications page).
+
+   USAGE
+     <span class="dw-notif-wrap">
+       <button class="dw-icon-btn dw-top-icon-btn dw-notif-btn"
+               data-notif-toggle="notifPanel" aria-haspopup="true"
+               aria-expanded="false" aria-controls="notifPanel"
+               aria-label="Notifications">
+         <svg class="dw-ic">…bell…</svg>
+         <span class="dw-notif-badge" data-notif-badge>3</span>
+       </button>
+       <section class="dw-notif-panel is-hidden" id="notifPanel" tabindex="-1">
+         <div class="dw-notif-head">
+           <h2>Notifications</h2>
+           <button class="dw-notif-markall" data-notif-markall>Mark all as read</button>
+         </div>
+         <ul class="dw-notif-list" data-notif-list></ul>
+         <p class="dw-notif-empty is-hidden" data-notif-empty>…</p>
+         <a class="dw-notif-viewall" href="#/notifications">View all</a>
+       </section>
+     </span>
+     <!-- Full page: <ul class="dw-notif-list" data-notif-list> works too. -->
+
+   BEHAVIOR (js/components/notifications.js)
+     DW.notifications.init(items) renders every [data-notif-list],
+     updates [data-notif-badge], wires toggles (outside-click and
+     Escape close; focus returns to the bell), and item clicks
+     mark-read. DW.notifications.add(item) prepends a new one.
+   Item shape: { icon, tone: 'in'|'out'|'', title, body, time, unread }
+   DEPENDENCIES: css/tokens.css, header.css (bell placement).
+   ============================================================ */
+.dw-notif-wrap{position:relative; display:inline-flex}
+.dw-notif-btn{position:relative}
+.dw-notif-badge{
+  position:absolute; top:-5px; inset-inline-end:-5px;
+  min-width:19px; height:19px; padding:0 5px; border-radius:999px;
+  background:var(--accent); color:var(--accent-ink);
+  font-size:.68rem; font-weight:800; line-height:1;
+  display:grid; place-items:center; border:2px solid #050505;
+  font-variant-numeric:tabular-nums;
+}
+.dw-notif-panel{
+  position:absolute; z-index:160; top:calc(100% + 12px); inset-inline-end:0;
+  width:min(370px,calc(100vw - 24px)); max-height:min(72vh,560px); overflow-y:auto;
+  background:var(--surface); color:var(--ink);
+  border:1px solid var(--line); border-radius:18px;
+  box-shadow:var(--shadow); padding:14px 16px 10px;
+  animation:dw-content-in .25s cubic-bezier(.22,1,.36,1) both;
+}
+.dw-notif-panel:focus{outline:none}
+.dw-notif-head{display:flex; align-items:center; gap:10px; padding:2px 2px 6px}
+.dw-notif-head h2{font-size:1.05rem; font-weight:700; margin-inline-end:auto}
+.dw-notif-markall{color:var(--accent-text); font-weight:700; font-size:.82rem; padding:4px 2px}
+.dw-notif-markall:hover{text-decoration:underline}
+.dw-notif-list{list-style:none; margin:0; padding:0}
+.dw-notif-item{
+  display:flex; gap:12px; width:100%; text-align:start; align-items:flex-start;
+  padding:12px 10px; border-radius:12px; border-top:1px solid var(--line);
+  transition:background-color .2s ease;
+}
+.dw-notif-list li:first-child .dw-notif-item{border-top:0}
+.dw-notif-item:hover{background:var(--surface-2)}
+.dw-notif-item.is-read .dw-notif-title{font-weight:600; color:var(--muted)}
+.dw-notif-item.is-read .dw-notif-dot{visibility:hidden}
+.dw-notif-ic{
+  width:38px; height:38px; border-radius:12px; flex:none; display:grid; place-items:center;
+  background:var(--surface-2); color:var(--muted);
+}
+.dw-notif-ic .dw-ic{width:18px; height:18px}
+.dw-notif-ic--in{background:color-mix(in srgb,var(--success) 14%,transparent); color:var(--success)}
+.dw-notif-ic--out{background:color-mix(in srgb,var(--danger) 12%,transparent); color:var(--danger)}
+.dw-notif-main{flex:1; min-width:0; display:block}
+.dw-notif-title{display:block; font-weight:700; font-size:.9rem}
+.dw-notif-body{display:block; color:var(--muted); font-size:.83rem; margin-top:1px}
+.dw-notif-time{display:block; color:var(--muted); font-size:.72rem; margin-top:3px}
+.dw-notif-dot{width:9px; height:9px; border-radius:50%; background:var(--accent); flex:none; margin-top:6px}
+.dw-notif-empty{padding:22px 10px; text-align:center; color:var(--muted)}
+.dw-notif-viewall{
+  display:block; text-align:center; padding:12px 10px 8px;
+  color:var(--accent-text); font-weight:700; text-decoration:none; font-size:.9rem;
+  border-top:1px solid var(--line);
+}
+.dw-notif-viewall:hover{text-decoration:underline}

@@ -1,10 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-theme="midnight" data-mode="dark">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600|instrument-serif:400,400i">
+        <title>Sahl Wallet</title>
+        <script>
+            (function () {
+                try {
+                    var p = JSON.parse(localStorage.getItem('sahl-prefs-v1') || '{}');
+                    var theme = ['oasis', 'midnight', 'pearl'].indexOf(p.theme) > -1 ? p.theme : 'midnight';
+                    var mode = p.mode === 'dark' || p.mode === 'light' ? p.mode : 'dark';
+                    var lang = p.lang === 'ar' ? 'ar' : 'en';
+                    var zoom = typeof p.zoom === 'number' && p.zoom >= 0.8 && p.zoom <= 1.5 ? p.zoom : 1;
+                    var d = document.documentElement;
+                    d.dataset.theme = theme;
+                    d.dataset.mode = mode;
+                    d.lang = lang;
+                    d.dir = lang === 'ar' ? 'rtl' : 'ltr';
+                    d.style.setProperty('--zoom', String(zoom));
+                } catch (e) {}
+            })();
+        </script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+            rel="stylesheet"
+        >
 
         {{ vite_react_refresh() }}
         {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}

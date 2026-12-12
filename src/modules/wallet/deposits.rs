@@ -16,9 +16,9 @@ use crate::shared::audit::{self, AuditRecord};
 pub async fn submit_deposit(
     user: &User,
     amount_minor: i64,
-    sender_bank_name: String,
-    sender_account_name: String,
-    transfer_reference: String,
+    sender_bank_name: Option<String>,
+    sender_account_name: Option<String>,
+    transfer_reference: Option<String>,
     receipt: UploadedFile,
     ctx: RequestContext,
 ) -> laravel::Result<BankDeposit> {
@@ -44,9 +44,24 @@ pub async fn submit_deposit(
     let dir = format!("users/{}", user.id);
     let stored_path = receipt.store(&dir).disk("receipts").await?;
 
-    let clean_bank = sender_bank_name.trim().to_owned();
-    let clean_account = sender_account_name.trim().to_owned();
-    let clean_ref = transfer_reference.trim().to_owned();
+    let clean_bank = sender_bank_name
+        .map(|s| s.trim().to_owned())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| "Bank Transfer".to_owned());
+    let clean_account = sender_account_name
+        .map(|s| s.trim().to_owned())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| user.name.trim().to_owned());
+    let clean_ref = transfer_reference
+        .map(|s| s.trim().to_owned())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| {
+            format!(
+                "DEP-{}-{}",
+                laravel::now().timestamp().as_second(),
+                sha256_hex[..8].to_uppercase()
+            )
+        });
 
     let deposit = create!(BankDeposit {
         user_id: user.id,

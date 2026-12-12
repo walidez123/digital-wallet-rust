@@ -1,3 +1,7 @@
+import { Head, Link } from '@inertiajs/react';
+import { AuthShell } from '../components/AppShell';
+import { useAuth } from '../context/AppProviders';
+
 interface Props {
     error: {
         status: number;
@@ -6,16 +10,24 @@ interface Props {
 }
 
 export default function Error({ error }: Props) {
+    const { isAdmin } = useAuth();
+
     return (
-        <>
-            <div className="flex min-h-screen items-center justify-center bg-white px-6 text-[#1b1b18]">
-                <main className="flex items-center gap-4 text-[#706f6c]">
-                    <span className="border-r border-[#1b1b18]/10 pr-4 text-lg font-medium text-[#1b1b18]">
+        <AuthShell>
+            <Head title={`${error.status} — Sahl`} />
+            <section className="auth-wrap">
+                <div className="panel center">
+                    <h1 className="page-title" style={{ marginBottom: 8 }}>
                         {error.status}
-                    </span>
-                    <p className="text-sm">{error.message}</p>
-                </main>
-            </div>
-        </>
+                    </h1>
+                    <p className="page-sub" style={{ marginBottom: 18 }}>
+                        {error.message}
+                    </p>
+                    <Link href={isAdmin ? '/admin' : '/'} className="btn-primary btn-sm">
+                        {isAdmin ? 'Back to Admin Console' : 'Back to Sahl Wallet'}
+                    </Link>
+                </div>
+            </section>
+        </AuthShell>
     );
 }

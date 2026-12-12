@@ -57,12 +57,12 @@ pub struct CreateBankAccountInput {
 pub struct SubmitDepositInput {
     #[validate(required, min_value(1))]
     pub amount_minor: i64,
-    #[validate(required, max_length(120))]
-    pub sender_bank_name: String,
-    #[validate(required, max_length(120))]
-    pub sender_account_name: String,
-    #[validate(required, max_length(120))]
-    pub transfer_reference: String,
+    #[validate(max_length(120))]
+    pub sender_bank_name: Option<String>,
+    #[validate(max_length(120))]
+    pub sender_account_name: Option<String>,
+    #[validate(max_length(120))]
+    pub transfer_reference: Option<String>,
     #[validate(required, mimes("png", "jpg", "jpeg", "webp", "pdf"), max_kilobytes(5120))]
     pub receipt: UploadedFile,
 }
